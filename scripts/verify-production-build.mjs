@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
 import { readFile, readdir, stat } from 'node:fs/promises'
 import { extname, join, relative, resolve, sep } from 'node:path'
@@ -139,7 +140,14 @@ async function verify() {
     const parts = path.toLowerCase().split('/')
     assert(!parts.some((part) => blockedParts.has(part)), `Source/private directory in dist: ${path}`)
     assert(!parts.some((part) => /^\.env(?:\.|$)/.test(part)), `Environment file in dist: ${path}`)
-    assert(allowedExtensions.has(extname(path).toLowerCase()), `Unreviewed file type in dist: ${path}`)
+    if (path === 'concept/showroom/warehouse-delivery.mp4') {
+      assert.equal(createHash('sha256').update(await readFile(file)).digest('hex'), '7e111608b341a6aae6facb1eca66bdb74100aa1ec713c794c064ce2ff4799666', 'Unreviewed showroom video')
+    } else if (path === 'concept/interiors.mp4') {
+      const digest = createHash('sha256').update(await readFile(file)).digest('hex')
+      assert.equal(digest, '00dbc487c88be74669c810e2115a5140a5f27ebdb9f6728e76b21e5fedf20366', 'Unreviewed concept video')
+    } else {
+      assert(allowedExtensions.has(extname(path).toLowerCase()), `Unreviewed file type in dist: ${path}`)
+    }
     assert(!/\.map$|\.(?:pem|key|p12|pfx)$/i.test(path), `Source map or key file in dist: ${path}`)
     assert(!/(?:secret|credential|password)/i.test(path), `Private-looking file in dist: ${path}`)
     if (textExtensions.has(extname(path).toLowerCase())) {
