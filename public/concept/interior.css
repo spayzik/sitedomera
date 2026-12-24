@@ -270,3 +270,11 @@ html body #root .catalog-page-cta a svg{color:inherit!important}
 .at-cover>img,html body #root .catalog-page-hero-bg{grid-area:2/1;height:72vw;max-height:480px;border-radius:16px}
 .at-copy h1,html body #root .catalog-page-content h1{font-size:clamp(31px,9vw,56px)}
 }
+
+/* Shared storefront palette and actionable states */
+html[data-theme=light]{--at-paper:#f4efe8;--at-line:#d7c9bb}
+.at-comparison button,.at-workbench .at-jump{border-radius:32px}
+html body #root :is(.at-workbench,.at-cover,.catalog-page-hero) :is(input,select,button,a):focus-visible{outline:2px solid #ac6843;outline-offset:4px}
+html[data-theme=light] #root :is(.cart-lead-form,.site-lead-panel,.fitting-result,.calc-result){border-color:var(--at-line)}
+html[data-theme=light] #root :is(.cart-lead-form,.site-lead-panel) :is(input,textarea):not([type=checkbox]){border-radius:8px}
+html[data-theme=light] #root :is(.cart-lead-form,.site-lead-panel) button[type=submit]{border-radius:32px}

@@ -1,5 +1,4 @@
 const get = s=>document.querySelector(s)
-const header=get('header')
 const menus=[...document.querySelectorAll('details')]
 function closeOther(target){
   for(const menu of menus) if(!menu.contains(target)) menu.open=false
@@ -16,20 +15,45 @@ document.addEventListener('keydown',e=>{
 const drawer=get('#drawer')
 get('#menu').onclick=()=>drawer.showModal()
 drawer.onclick=()=>drawer.close()
-const scenes=[...document.querySelectorAll('.scene img')]
-const materials=[['soft-touch','Софт-тач'],['derevo','Под дерево'],['tkan','Под ткань']]
-let active=0
-document.querySelectorAll('.slide button').forEach((b,i)=>b.onclick=()=>{
- scenes[active].hidden=true
- active=(active+(i?1:2))%3
- scenes[active].hidden=false
- get('output').textContent='0'+(active+1)+' / 03'
- get('.spot').href='./catalog/'+materials[active][0]+'/'
- get('.spot span').textContent=materials[active][1]
+
+
+const video = get('.screen video')
+const play = get('.play-film')
+const playLabel = () => {
+  play.textContent = video.paused ? 'Смотреть видео ▷' : 'Пауза Ⅱ'
+}
+video.addEventListener('play',playLabel)
+video.addEventListener('pause',playLabel)
+play.addEventListener('click',async () => {
+  if (!video.paused) {
+    video.pause()
+    return
+  }
+  try {
+    await video.play()
+  } catch {
+    play.textContent = 'Видео недоступно'
+  }
 })
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
- const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{
- if(e.isIntersecting){e.target.animate([{opacity:0,transform:'translateY(35px)'},{opacity:1,transform:'none'}],{duration:850,easing:'ease-out'});reveal.unobserve(e.target)}
- }))
- document.querySelectorAll('figure,.film,.tools a').forEach(el=>reveal.observe(el))
+
+const textureButtons = [...document.querySelectorAll('.material button')]
+textureButtons.forEach(button => button.addEventListener('click',() => {
+  for (const candidate of textureButtons) {
+    const selected = candidate === button
+    candidate.setAttribute('aria-expanded',String(selected))
+    document.getElementById(candidate.getAttribute('aria-controls')).hidden = !selected
+  }
+}))
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue
+      entry.target.animate(
+        [{ opacity:.15, transform:'translateY(22px)' }, { opacity:1, transform:'none' }],
+        { duration:680, easing:'cubic-bezier(.2,.7,.2,1)' }
+      )
+      observer.unobserve(entry.target)
+    }
+  }, { threshold:.15 })
+  document.querySelectorAll('.screen,.materials-grid,.room,.studio,.visit').forEach(node => observer.observe(node))
 }
