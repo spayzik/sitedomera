@@ -12,50 +12,24 @@ document.addEventListener('keydown',e=>{
     closeOther(null)
   }
 })
-const stick=()=>header.classList.toggle('solid',scrollY>45)
-window.addEventListener('scroll',stick,{passive:true})
-stick()
+
 const drawer=get('#drawer')
 get('#menu').onclick=()=>drawer.showModal()
-drawer.onclick=e=>{if(e.target===drawer||e.target.closest('button,a'))drawer.close()}
-const video=get('video')
-const play=get('#play')
-const motion=matchMedia('(prefers-reduced-motion: reduce)')
-let requested=!motion.matches
-let visible=true
-function control(){
-  if(requested&&visible&&!document.hidden&&!drawer.open){
-    video.play().catch(()=>{play.hidden=false})
-  }else video.pause()
-}
-video.onplaying=()=>{
-  video.classList.add('ready')
-  play.textContent='Ⅱ'
-  play.setAttribute('aria-label','Приостановить видео')
-}
-video.onpause=()=>{
-  play.textContent='▶'
-  play.setAttribute('aria-label','Смотреть видео')
-}
-play.onclick=()=>{requested=video.paused;control()}
-motion.onchange=()=>{requested=!motion.matches;control()}
-drawer.addEventListener('toggle',control)
-document.addEventListener('visibilitychange',control)
-new IntersectionObserver(([e])=>{visible=e.isIntersecting;control()}).observe(get('#home'))
-const choice=get('#selected')
-const buttons=[...document.querySelectorAll('.textures button')]
-for(const button of buttons)button.onclick=()=>{
-  for(const b of buttons)b.setAttribute('aria-pressed',String(b===button))
-  choice.href='./catalog/'+button.dataset.path+'/'
-  choice.querySelector('span').textContent=button.textContent
-  const img=choice.querySelector('img')
-  img.src='catalog/hero/collection-'+button.dataset.image+'.webp'
-  if(!motion.matches)img.animate([{opacity:.55},{opacity:1}],{duration:420})
-}
-const appear=new IntersectionObserver(entries=>{
-  for(const e of entries)if(e.isIntersecting){
-    e.target.classList.add('in-view')
-    appear.unobserve(e.target)
-  }
+drawer.onclick=()=>drawer.close()
+const scenes=[...document.querySelectorAll('.scene img')]
+const materials=[['soft-touch','Софт-тач'],['derevo','Под дерево'],['tkan','Под ткань']]
+let active=0
+document.querySelectorAll('.slide button').forEach((b,i)=>b.onclick=()=>{
+ scenes[active].hidden=true
+ active=(active+(i?1:2))%3
+ scenes[active].hidden=false
+ get('output').textContent='0'+(active+1)+' / 03'
+ get('.spot').href='./catalog/'+materials[active][0]+'/'
+ get('.spot span').textContent=materials[active][1]
 })
-document.querySelectorAll('.mosaic>div,main h2,.studio img,#visit img,.chooser').forEach(el=>appear.observe(el))
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{
+ if(e.isIntersecting){e.target.animate([{opacity:0,transform:'translateY(35px)'},{opacity:1,transform:'none'}],{duration:850,easing:'ease-out'});reveal.unobserve(e.target)}
+ }))
+ document.querySelectorAll('figure,.film,.tools a').forEach(el=>reveal.observe(el))
+}
