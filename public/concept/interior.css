@@ -63,3 +63,43 @@ html body .cart-lead-form [type=submit]:disabled{opacity:.73}
   .reveal-surface{animation:revealSurface .68s cubic-bezier(.23,.68,.26,1) both}
 }
 html body .chatbot{display:none!important}
+
+/* Gallery edition */
+html[data-theme=light]{--bg:#f8f7f4;--ink:#262720;--surface:#fffefa;--muted:#585952;--line:#deded6;--accent:#51583e}
+html body #root :is(h1,h2,h3,h4,.editorial-line,.journal-title,.product-title,.partner-title,.catalog-facts strong,.footer-brand){font-family:Inter,Arial,sans-serif!important;font-weight:300!important;letter-spacing:-.048em!important;line-height:1.12}
+html body #root :is(.btn,.secondary-action,.filters-arch a,.commerce-card-add,.commerce-card-secondary,.fitting-actions a,.fitting-actions button,.fitting-upload,.store-select-trigger){border-radius:5px;text-transform:none;letter-spacing:0;font-weight:400}
+html body #root :is(.eyebrow,.hero-eyebrow,.page-crumbs,.journal-topic,.review-byline,.commerce-card-meta,.product-category){text-transform:none;letter-spacing:0;font-size:14px;font-weight:400}
+html body #root :is(.journal-card,.partner-grid article,.product-buy,.commerce-card-sample,.fitting-panel,.fitting-stage,.site-lead-panel,.product-gallery img,.calc-wall,.faq-item,.partner-model){border-radius:6px;box-shadow:none}
+html[data-theme=light] body #root :is(.btn-primary,.commerce-card-add,.filters-arch a[aria-current=page],.fitting button[aria-pressed=true],.fitting-upload,.fitting-result .fitting-actions button){background:#393e30!important;border-color:#393e30!important;color:white!important}
+html[data-theme=light] body #root :is(.site-lead-panel,.fitting-panel,.catalog-filter-panel,.catalog-facts,.product-buy,.partner-grid article,.journal-card,.calc-result,.review-entry){background:#efeee8!important;border:0!important;color:var(--ink)!important}
+html[data-theme=light] body #root .header-inner{background:#f8f7f4f5!important}
+html body #root .site-header{width:100%;left:50%;transform:translateX(-50%)!important;padding:0}
+html body #root .commerce-card :is(h2,h3){font-size:clamp(20px,1.7vw,34px);letter-spacing:-.03em!important}
+html body #root .commerce-card-sample{aspect-ratio:4/5}
+html body #root .commerce-card-sample img{transition:transform .75s ease}
+html body #root .commerce-card-sample:hover img{transform:scale(1.035)}
+html body #root .commerce-card :is(.commerce-card-category,.commerce-card-open){border-radius:4px;text-transform:none;font-weight:400;letter-spacing:0}
+html body #root .catalog-page-content{margin:0 auto 0 0;padding:125px 0 64px 4vw;width:52%;max-width:none;align-items:flex-start}
+html body #root .catalog-page-content h1{font-size:clamp(39px,4.35vw,84px)}
+html body #root .catalog-page-content .editorial-mask{padding-bottom:.09em;margin-bottom:-.09em}
+html body #root .catalog-page-cta{gap:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:535px}
+html body #root .catalog-page-cta a{padding:10px 8px;white-space:normal;line-height:1.25;text-align:center}
+html[data-theme=light] body #root .catalog-page-veil{background:linear-gradient(90deg,#f8f7f4 0%,#f8f7f4 43%,#f8f7f4ae 55%,transparent 80%)!important}
+html body #root .catalog-page-metrics{padding:36px 0}
+html body #root .catalog-page-metrics strong{font-size:clamp(20px,2.2vw,40px)}
+html body #root .catalog-page-metrics span{font-size:13px;font-weight:400;letter-spacing:0;text-transform:none}
+html body #root :is(.page-section,.catalog-page-body,.product-page) h2{font-size:clamp(30px,3vw,60px)}
+html body #root :is(.journal-grid,.partner-grid,.showroom-gallery-grid,.catalog-page-grid){gap:clamp(16px,1.6vw,36px)}
+html body #root .page-section> .container> h1{max-width:22ch}
+html body #root :is(.partner-grid article,.journal-card-body,.product-buy,.site-lead-panel){padding:clamp(20px,2.6vw,52px)}
+html body #root .site-lead-panel{padding:clamp(24px,5vw,86px)}
+html body #root .preview-contact{font-size:14px;line-height:1.45}
+@media(max-width:850px){
+html body #root .catalog-page-content{padding:105px 5vw 250px;width:100%}
+html body #root .catalog-page-content h1{font-size:clamp(33px,7vw,49px)}
+html[data-theme=light] body #root .catalog-page-veil{background:linear-gradient(#f8f7f4,transparent 30%)!important}
+html body #root .catalog-page-cta a{font-size:13px;gap:5px}
+html body #root .catalog-page-cta svg{display:none}
+html body #root .catalog-page-metrics{padding:24px 0}
+}
+@media(prefers-reduced-motion:reduce){html body #root *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

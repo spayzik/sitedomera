@@ -1,50 +1,61 @@
-const find = selector => document.querySelector(selector)
-const hero = find('.hero')
-const frames = [...document.querySelectorAll('.pictures img')]
-const scenes = [['Все фактуры',''],['Под дерево','derevo/'],['Под ткань','tkan/'],['Под камень','bambuk-pod-kamen/']]
-const film = find('#film')
-const drawer = find('#drawer')
-const video = find('video')
-let current = 0
-let paused = matchMedia('(prefers-reduced-motion: reduce)').matches
-let timer
-let visible = true
-function schedule(){
-  clearTimeout(timer)
-  const stop = paused || !visible || document.hidden || film.open || drawer.open
-  hero.classList.toggle('paused',stop)
-  find('#pause').textContent = paused ? '▶' : 'Ⅱ'
-  find('#pause').setAttribute('aria-label',paused?'Включить смену кадров':'Остановить смену кадров')
-  const bar = find('.track div')
-  bar.replaceWith(bar.cloneNode())
-  if(!stop) timer = setTimeout(()=>show(1),10000)
+const get = s=>document.querySelector(s)
+const header=get('header')
+const menus=[...document.querySelectorAll('details')]
+function closeOther(target){
+  for(const menu of menus) if(!menu.contains(target)) menu.open=false
 }
-function show(step){
-  frames[current].classList.remove('on')
-  current = (current+step+frames.length)%frames.length
-  frames[current].classList.add('on')
-  find('#scene').textContent = scenes[current][0]
-  find('#scene').href = './catalog/'+scenes[current][1]
-  find('#num').textContent = '0'+(current+1)
-  schedule()
-}
-find('#next').onclick = ()=>show(1)
-find('#prev').onclick = ()=>show(-1)
-find('#pause').onclick = ()=>{paused=!paused;schedule()}
-find('#play').onclick = ()=>{film.showModal();schedule();video.play().catch(()=>{})}
-find('#menu').onclick = ()=>{drawer.showModal();schedule()}
-for(const dialog of [drawer,film]){
-  dialog.onclick = event=>{if(event.target===dialog || event.target.closest('button,a'))dialog.close()}
-  dialog.onclose = ()=>{video.pause();schedule()}
-}
-let start
-hero.addEventListener('touchstart',e=>{start=e.touches[0]},{passive:true})
-hero.addEventListener('touchend',e=>{
-  if(!start)return
-  const dx=e.changedTouches[0].clientX-start.clientX
-  if(Math.abs(dx)>55 && Math.abs(dx)>2*Math.abs(e.changedTouches[0].clientY-start.clientY))show(dx<0?1:-1)
-  start=null
+document.addEventListener('click',e=>closeOther(e.target))
+document.addEventListener('focusin',e=>closeOther(e.target))
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    menus.find(m=>m.open)?.querySelector('summary').focus()
+    closeOther(null)
+  }
 })
-document.addEventListener('visibilitychange',schedule)
-new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()}).observe(hero)
-schedule()
+const stick=()=>header.classList.toggle('solid',scrollY>45)
+window.addEventListener('scroll',stick,{passive:true})
+stick()
+const drawer=get('#drawer')
+get('#menu').onclick=()=>drawer.showModal()
+drawer.onclick=e=>{if(e.target===drawer||e.target.closest('button,a'))drawer.close()}
+const video=get('video')
+const play=get('#play')
+const motion=matchMedia('(prefers-reduced-motion: reduce)')
+let requested=!motion.matches
+let visible=true
+function control(){
+  if(requested&&visible&&!document.hidden&&!drawer.open){
+    video.play().catch(()=>{play.hidden=false})
+  }else video.pause()
+}
+video.onplaying=()=>{
+  video.classList.add('ready')
+  play.textContent='Ⅱ'
+  play.setAttribute('aria-label','Приостановить видео')
+}
+video.onpause=()=>{
+  play.textContent='▶'
+  play.setAttribute('aria-label','Смотреть видео')
+}
+play.onclick=()=>{requested=video.paused;control()}
+motion.onchange=()=>{requested=!motion.matches;control()}
+drawer.addEventListener('toggle',control)
+document.addEventListener('visibilitychange',control)
+new IntersectionObserver(([e])=>{visible=e.isIntersecting;control()}).observe(get('#home'))
+const choice=get('#selected')
+const buttons=[...document.querySelectorAll('.textures button')]
+for(const button of buttons)button.onclick=()=>{
+  for(const b of buttons)b.setAttribute('aria-pressed',String(b===button))
+  choice.href='./catalog/'+button.dataset.path+'/'
+  choice.querySelector('span').textContent=button.textContent
+  const img=choice.querySelector('img')
+  img.src='catalog/hero/collection-'+button.dataset.image+'.webp'
+  if(!motion.matches)img.animate([{opacity:.55},{opacity:1}],{duration:420})
+}
+const appear=new IntersectionObserver(entries=>{
+  for(const e of entries)if(e.isIntersecting){
+    e.target.classList.add('in-view')
+    appear.unobserve(e.target)
+  }
+})
+document.querySelectorAll('.mosaic>div,main h2,.studio img,#visit img,.chooser').forEach(el=>appear.observe(el))
