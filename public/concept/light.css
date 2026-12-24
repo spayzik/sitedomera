@@ -1,0 +1,22 @@
+/* Dekoray light surfaces · 24.12 */
+html[data-theme=light] .site-lead-panel{background:#f1ece3!important;border-color:#d9cebf;color:#30251e;align-items:start}
+html[data-theme=light] .site-lead-panel .cart-lead-form{background:transparent!important;color:#30251e!important;margin:0;padding:0;box-shadow:none;border:0}
+html[data-theme=light] .site-lead-panel .cart-lead-form :is(input:not([type=checkbox]),textarea){background:#fffdfa!important;border:1px solid #baad9e!important;color:#30251e!important}
+html[data-theme=light] .site-lead-panel :is(input,textarea):focus-visible{outline:2px solid #805632;outline-offset:2px}
+html[data-theme=light] .site-lead-panel :is(.site-lead-copy p,.cart-lead-consent){color:#574b40!important}
+html[data-theme=light] .site-lead-panel .cart-lead-consent a{color:#74441f!important}
+html[data-theme=light] .fitting{--fit-line:#cabdab;--fit-gold:#794c29;color:#30251e}
+html[data-theme=light] .fitting .fitting-panel{background:#f3eee6;border-color:#ddd1c0}
+html[data-theme=light] .fitting :is(button,.fitting-actions a,.fitting-upload){background:#fffdfa!important;border-color:#bcae9c!important;color:#382819!important}
+html[data-theme=light] .fitting :is(button,.fitting-actions a,.fitting-upload):hover{background:#e8dccb!important}
+html[data-theme=light] .fitting :is(button[aria-pressed=true],.fitting-upload,.fitting-result .fitting-actions button),html[data-theme=light] #root :is(.btn-primary,.btn-white,.filters-arch a[aria-current=page]){background:#493426!important;color:#fff!important;border-color:#493426!important}
+html[data-theme=light] #root :is(.btn-primary,.btn-white,.filters-arch a[aria-current=page]) span,html[data-theme=light] .fitting :is(.fitting-upload,button) span{color:inherit!important}
+html[data-theme=light] .fitting :is(.fitting-note,.fitting-result p){color:#594a3e!important}
+html[data-theme=light] .fitting .fitting-variants img{background:#e7dfd2}
+html[data-theme=light] .fitting :is(.fitting-stage,.fitting-stage p,.fitting-point){color:white!important}
+html[data-theme=light] .fitting .fitting-upload:focus-within{outline:2px solid #774f2d}
+html[data-theme=light] .fitting input[type=range]{accent-color:#744822}
+html[data-theme=light] :is(.review-entry,.reviews-fallback,.quiz-box,.quiz-opt,.calc-result,.calc-editor,.partner-contact-card,.journal-card,.product-specifications,.product-calculation){background:#fffdf9!important;color:#30251e!important;border-color:#d6ccbf!important}
+html[data-theme=light] :is(.review-entry,.reviews-fallback,.calc-result,.quiz-opt,.journal-card,.product-specifications,.product-calculation) :is(p,strong,h2,h3,label){color:#392e25!important}
+html[data-theme=light] :is(.review-rating,.review-quote-more,.journal-read){color:#815026!important}
+html[data-theme=light] :is(.commerce-card-category,.commerce-card-open){color:#30251e!important;background:#fffdf9f5!important}

@@ -24,7 +24,7 @@ function show(step){
   current = (current+step+frames.length)%frames.length
   frames[current].classList.add('on')
   find('#scene').textContent = scenes[current][0]
-  find('#scene').href = 'https://декорай.рф/catalog/'+scenes[current][1]
+  find('#scene').href = './catalog/'+scenes[current][1]
   find('#num').textContent = '0'+(current+1)
   schedule()
 }
