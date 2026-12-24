@@ -329,8 +329,18 @@ function layout(){
    next.append(a)
  }
  root.querySelector('.footer')?.before(next)
+ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+   const headings = new IntersectionObserver(entries => {
+     for (const {target,isIntersecting} of entries) {
+       if (!isIntersecting) continue
+       target.animate([{opacity:.25,transform:'translateY(20px)'},{opacity:1,transform:'none'}],
+         {duration:880,easing:'cubic-bezier(.2,.7,.2,1)'})
+       headings.unobserve(target)
+     }
+   },{threshold:.25})
+   main.querySelectorAll('h1,h2').forEach(heading=>headings.observe(heading))
+ }
 }
-
 
 let pending=false,started=false
 function sync(){

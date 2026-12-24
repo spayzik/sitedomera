@@ -50,10 +50,10 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       if (!entry.isIntersecting) continue
       entry.target.animate(
         [{ opacity:.15, transform:'translateY(22px)' }, { opacity:1, transform:'none' }],
-        { duration:680, easing:'cubic-bezier(.2,.7,.2,1)' }
+        { duration:900, easing:'cubic-bezier(.2,.7,.2,1)' }
       )
       observer.unobserve(entry.target)
     }
   }, { threshold:.15 })
-  document.querySelectorAll('.screen,.materials-grid,.room,.studio,.visit').forEach(node => observer.observe(node))
+  document.querySelectorAll('.showcase-intro,.collections h2,.materials-grid,.room,.room-side h2,.studio h2,.studio-links a,.visit h2').forEach(node => observer.observe(node))
 }
