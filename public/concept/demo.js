@@ -41,6 +41,9 @@ document.addEventListener('click',e=>{
 const root=document.getElementById('root')
 const route=root.dataset.path
 const prefix=root.dataset.assetBase
+const motionScript=document.createElement('script')
+motionScript.src=prefix+'lenis.js'
+document.head.append(motionScript)
 const el=(tag,cls,text)=>{
   const node=document.createElement(tag)
   if(cls)node.className=cls

@@ -22,7 +22,22 @@ const play = get('.play-film')
 const playLabel = () => {
   play.textContent = video.paused ? 'Смотреть видео ▷' : 'Пауза Ⅱ'
 }
-video.addEventListener('play',playLabel)
+const scenes = [...document.querySelectorAll('.cover-slide')]
+const captions = ['Гостиная','Спальня','Столовая']
+let activeScene = 0
+function switchScene(step) {
+  video.pause()
+  activeScene = (activeScene + step + scenes.length) % scenes.length
+  scenes.forEach((scene,i)=>scene.classList.toggle('active',i===activeScene))
+  get('.cover-slide-nav span').textContent = '0'+(activeScene+1)+' / '+captions[activeScene]
+}
+get('.cover-slide-nav button:first-child').onclick = ()=>switchScene(-1)
+get('.cover-slide-nav button:last-child').onclick = ()=>switchScene(1)
+video.addEventListener('play',()=>{
+  scenes.forEach(scene=>scene.classList.remove('active'))
+  get('.cover-slide-nav span').textContent='Видео'
+  playLabel()
+})
 video.addEventListener('pause',playLabel)
 play.addEventListener('click',async () => {
   if (!video.paused) {
@@ -55,5 +70,5 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       observer.unobserve(entry.target)
     }
   }, { threshold:.15 })
-  document.querySelectorAll('.showcase-intro,.collections h2,.materials-grid,.room,.room-side h2,.studio h2,.studio-links a,.visit h2').forEach(node => observer.observe(node))
+  document.querySelectorAll('.showcase-intro,.collection-intro>*,.feature-room strong,.collections .row h2,.materials-grid,.room,.room-side h2,.studio h2,.studio-links a,.visit h2').forEach(node => observer.observe(node))
 }
