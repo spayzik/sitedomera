@@ -62,7 +62,7 @@ function photo(src,alt=''){
   return img
 }
 const chrome=el('div','atelier')
-chrome.innerHTML="<svg width=\"0\" height=\"0\" style=\"position:absolute\" aria-hidden=\"true\"><defs>\n<symbol id=\"arrow\" viewBox=\"0 0 24 24\"><path d=\"M2 12h19m-8-8 8 8-8 8\"/></symbol>\n<symbol id=\"logo\" viewBox=\"0 0 43 48\"><path d=\"M2 46V14L15 5v41M8 46V9l22 16v21M21 46V2l20 16v28M21 12l14 11v23M21 21l4 3v22\"/></symbol>\n</defs></svg>\n<header>\n<a href=\"#home\" class=\"brand\"><svg><use href=\"#logo\"/></svg>ДЕКОРАЙ</a>\n<nav aria-label=\"Основное меню\">\n<details><summary>Каталог</summary><div><a href=\"./catalog/\">Все материалы <svg aria-hidden=\"true\"><use href=\"#arrow\"/></svg></a><a href=\"./catalog/derevo/\">Дерево</a><a href=\"./catalog/tkan/\">Ткань</a><a href=\"./catalog/bambuk-pod-kamen/\">Камень</a><a href=\"./catalog/reyki/\">Рейки</a><a href=\"./catalog/metall/\">Металл</a><a href=\"./catalog/kozha/\">Кожа</a><a href=\"./catalog/soft-touch/\">Софт-тач</a><a href=\"./catalog/shtukaturka/\">Штукатурка</a><a href=\"./catalog/shelk/\">Шёлк</a><a href=\"./catalog/gibkiy-kamen/\">Гибкий камень</a><a href=\"./catalog/profili/\">Профили</a></div></details>\n<details><summary>Покупателям</summary><div><a href=\"./primerka/\">Примерка</a><a href=\"./kalkulyator/\">Калькулятор</a><a href=\"./obraztsy/\">Образцы</a><a href=\"./dostavka/\">Доставка</a><a href=\"./montazh/\">Монтаж</a></div></details>\n<a href=\"./proekty/\">Интерьеры</a><a href=\"./showroom/\">Шоурум</a><a href=\"./partners/\">Партнёрам</a><a href=\"./kontakty/\">Контакты</a>\n</nav>\n<a class=\"phone\" href=\"tel:+79774760888\">+7 977 476-08-88</a>\n<button id=\"menu\" aria-label=\"Открыть меню\"><i></i><i></i></button>\n</header>\n<dialog id=\"drawer\" aria-label=\"Меню\"><button aria-label=\"Закрыть меню\">×</button><a href=\"./catalog/\">Каталог</a><a href=\"#materials\">Коллекции</a><a href=\"./primerka/\">Примерка панелей</a><a href=\"./kalkulyator/\">Калькулятор</a><a href=\"./showroom/\">Шоурум</a><a href=\"./partners/\">Партнёрам</a><a href=\"./montazh/\">Монтаж</a><a href=\"./news/\">Журнал</a><a href=\"./kontakty/\">Контакты</a><a href=\"https://t.me/decorayRF\">Написать в Telegram ↗</a></dialog>"
+chrome.innerHTML="<svg width=\"0\" height=\"0\" style=\"position:absolute\" aria-hidden=\"true\"><defs>\n<symbol id=\"arrow\" viewBox=\"0 0 24 24\"><path d=\"M2 12h19m-8-8 8 8-8 8\"/></symbol>\n<symbol id=\"logo\" viewBox=\"0 0 43 48\"><path d=\"M2 46V14L15 5v41M8 46V9l22 16v21M21 46V2l20 16v28M21 12l14 11v23M21 21l4 3v22\"/></symbol>\n</defs></svg>\n<header>\n<a href=\"#home\" class=\"brand\"><svg><use href=\"#logo\"/></svg>ДЕКОРАЙ</a>\n<nav aria-label=\"Основное меню\">\n<details><summary>Каталог</summary><div><a href=\"./catalog/\">Все материалы <svg aria-hidden=\"true\"><use href=\"#arrow\"/></svg></a><a href=\"./catalog/derevo/\">Дерево</a><a href=\"./catalog/tkan/\">Ткань</a><a href=\"./catalog/bambuk-pod-kamen/\">Камень</a><a href=\"./catalog/reyki/\">Рейки</a><a href=\"./catalog/metall/\">Металл</a><a href=\"./catalog/kozha/\">Кожа</a><a href=\"./catalog/soft-touch/\">Софт-тач</a><a href=\"./catalog/shtukaturka/\">Штукатурка</a><a href=\"./catalog/shelk/\">Шёлк</a><a href=\"./catalog/gibkiy-kamen/\">Гибкий камень</a><a href=\"./catalog/profili/\">Профили</a></div></details>\n<details><summary>Покупателям</summary><div><a href=\"./primerka/\">Примерка</a><a href=\"./kalkulyator/\">Калькулятор</a><a href=\"./obraztsy/\">Образцы</a><a href=\"./dostavka/\">Доставка</a><a href=\"./montazh/\">Монтаж</a></div></details>\n<a href=\"./proekty/\">Интерьеры</a><a href=\"./showroom/\">Шоурум</a><a href=\"./partners/\">Партнёрам</a><a href=\"./kontakty/\">Контакты</a>\n</nav>\n<a class=\"phone\" href=\"tel:+79774760888\">+7 977 476-08-88</a>\n<button id=\"menu\" aria-label=\"Открыть меню\"><i></i><i></i></button>\n</header>\n<dialog id=\"drawer\" aria-label=\"Меню\"><button aria-label=\"Закрыть меню\">×</button><a href=\"./catalog/\">Каталог</a><a href=\"#materials\">Коллекции</a><a href=\"./primerka/\">Примерка панелей</a><a href=\"./kalkulyator/\">Калькулятор</a><a href=\"./showroom/\">Шоурум</a><a href=\"./partners/\">Партнёрам</a><a href=\"./montazh/\">Монтаж</a><a href=\"./news/\">Статьи</a><a href=\"./kontakty/\">Контакты</a><a href=\"https://t.me/decorayRF\">Написать в Telegram ↗</a></dialog>"
 for(const a of chrome.querySelectorAll('a')){
   const href=a.getAttribute('href')
   if(href.startsWith('./'))a.href=prefix+href.slice(2)
@@ -109,16 +109,16 @@ const hasCatalog=!!root.querySelector('.catalog-page-hero')
 const main=root.querySelector('main')
 const page=route.split('/')[1]
 const covers={
-  showroom:['showroom/overview.webp','Шоурум в Москве','Алтуфьевское шоссе, 37, стр. 1','Спланировать визит'],
-  proekty:['catalog/rooms/interior-living.webp','Интерьеры','От идеи до выбора фактуры','Смотреть проекты'],
-  partners:['catalog/rooms/concept-wood.webp','Партнёрам','Дизайнерам, дилерам и строительным компаниям','Выбрать формат'],
+  showroom:['showroom/consultation.jpg','Шоурум в Москве','Алтуфьевское шоссе, 37, стр. 1','Спланировать визит'],
+  proekty:['catalog/rooms/studio-stone.webp','Интерьеры','От идеи до выбора фактуры','Смотреть проекты'],
+  partners:['catalog/rooms/studio-office.webp','Партнёрам','Дизайнерам, дилерам и строительным компаниям','Выбрать формат'],
   opt:['showroom/warehouse-delivery.webp','Панели оптом','Индивидуальные условия для вашего объекта','Узнать условия'],
-  dizayneram:['catalog/rooms/interior-dining.webp','Дизайнерам','Образцы и материалы для комплектации интерьера','О сотрудничестве'],
-  'o-kompanii':['catalog/rooms/interior-metal.webp','О ДЕКОРАЙ','Бамбуковые стеновые панели в Москве','О компании'],
+  dizayneram:['catalog/rooms/studio-oak.webp','Дизайнерам','Образцы и материалы для комплектации интерьера','О сотрудничестве'],
+  'o-kompanii':['catalog/rooms/studio-bronze.webp','О ДЕКОРАЙ','Бамбуковые стеновые панели в Москве','О компании'],
   obraztsy:['showroom/detail-3.webp','Образцы','Сравните цвет, рельеф и блеск вживую','Как получить образцы'],
   dostavka:['showroom/warehouse-delivery.webp','Доставка и оплата','Доставка до объекта и самовывоз со склада','Условия доставки'],
   montazh:['catalog/rooms/montage.webp','Монтаж панелей','От подготовки стены до последнего стыка','Как проходит монтаж'],
-  news:['catalog/rooms/interior-bedroom.webp','Журнал','Материалы, монтаж и идеи для интерьера','Читать статьи'],
+  news:['showroom/detail-5.webp','Статьи','Материалы, монтаж и идеи для интерьера','Читать статьи'],
   kontakty:['showroom/detail-7.webp','Контакты','Шоурум и склад ДЕКОРАЙ в Москве','Связаться с нами'],
   otzyvy:['showroom/detail-5.webp','Отзывы','ДЕКОРАЙ глазами покупателей','Читать отзывы']
 }
@@ -139,11 +139,11 @@ function scrollNav(){nav.classList.toggle('opaque',window.scrollY>36)}
 scrollNav()
 window.addEventListener('scroll',scrollNav,{passive:true})
 const rooms=[
- ['Гостиная','interior-living','bambuk-pod-kamen','Под камень'],
- ['Спальня','interior-bedroom','tkan','Под ткань'],
- ['Столовая','interior-dining','derevo','Под дерево'],
- ['Текстиль','interior-fabric','tkan','Под ткань'],
- ['Металл','interior-metal','metall','Металл']
+ ['Гостиная','studio-stone','bambuk-pod-kamen','Под камень'],
+ ['Спальня','studio-linen','tkan','Под ткань'],
+ ['Столовая','studio-oak','derevo','Под дерево'],
+ ['Кабинет','studio-office','derevo','Под дерево'],
+ ['Бронза','studio-bronze','metall','Металл']
 ]
 function lookbook(){
   const area=el('section','at-look')
@@ -276,7 +276,7 @@ function layout(){
   const block=el('div','at-workbench')
   const title=el('div')
   title.append(el('span',null,'ДЕКОРАЙ  /  Инструменты'),el('h1',null,fitting?'Примерка панелей':'Расчёт материалов'),anchor(fitting?'К калькулятору ↗':'Примерить в интерьере ↗',fitting?'kalkulyator/':'primerka/'))
-  block.append(title,photo('catalog/rooms/'+(fitting?'interior-fabric':'concept-wood')+'.webp'))
+  block.append(title,photo('catalog/rooms/'+(fitting?'studio-office':'studio-oak')+'.webp'))
   main.before(block)
   document.body.classList.add('at-tool')
  }
@@ -323,8 +323,29 @@ function layout(){
  }
  paintSelection()
  decorate()
+ if(page==='news'){
+   const surfaces={"derevo":"catalog/approved/pdf2026-p06-r1c2/sample-2026-11.webp","tkan":"catalog/products/671-A227.webp","kozha":"catalog/leather-detail/pdf2026-p11-r1c2-macro-261204-960.webp","bambuk-pod-kamen":"catalog/approved/pdf2026-p15-r1c2/sample-2026-11.webp","soft-touch":"catalog/cards/pdf2026-p17-r1c2.webp","gibkiy-kamen":"catalog/cards/pdf2026-p19-r1c1.webp","shtukaturka":"catalog/2026/previews/p21-r1c1.webp","reyki":"catalog/cards/pdf2026-p23-r1c1.webp","profili":"catalog/2026/previews/p25-r1c1.webp","metall":"catalog/cards/catalog-ad9fce57602f580dd37a.webp","shelk":"catalog/urumchi/27-102.webp"}
+   for(const a of main.querySelectorAll('.reading-textures a')){
+     const slug=a.pathname.split('/').filter(Boolean).pop()
+     const img=a.querySelector('img')
+     if(img&&surfaces[slug]){img.removeAttribute('srcset');img.src=prefix+surfaces[slug]}
+   }
+   const images={
+    'kak-vybrat-fakturu':'swatches','kak-rasschitat-paneli':'plan','kak-sravnit-stoimost-otdelki':'office',
+    'tv-zona-paneli-i-reyki':'line','bambukovye-paneli-plyusy-i-ogranicheniya':'oak',
+    'paneli-mdf-pvh':'linen','paneli-v-vannoy':'bronze','paneli-ili-gibkiy-kamen':'stone',
+    'paneli-pod-kamen-ili-keramogranit':'stone','stenovye-paneli-dlya-kommercheskih-pomescheniy':'office',
+    'montazh-paneley-poshagovo':'line','kley-dlya-stenovyh-paneley':'swatches'
+   }
+   for(const img of main.querySelectorAll('.journal-cover img,.reading-cover img')){
+    const slug=(img.closest('a')?.pathname||location.pathname).split('/').filter(Boolean).pop()
+    if(!images[slug]) continue
+    img.removeAttribute('srcset')
+    img.src=prefix+'showroom/detail-'+({swatches:6,plan:1,office:9,line:5,oak:4,linen:7,bronze:3,stone:2})[images[slug]]+'.webp'
+   }
+ }
  const next=el('section','at-next')
- for(const [name,path,src] of [['Примерка','primerka','catalog/rooms/interior-bedroom'],['Расчёт','kalkulyator','catalog/rooms/interior-metal'],['Шоурум','showroom','showroom/overview'],['Каталог','catalog','catalog/hero/hero-catalog']].filter(([,p])=>p!==page).slice(0,3)){
+ for(const [name,path,src] of [['Примерка','primerka','catalog/rooms/studio-linen'],['Расчёт','kalkulyator','catalog/rooms/studio-bronze'],['Шоурум','showroom','showroom/overview'],['Каталог','catalog','catalog/hero/hero-catalog']].filter(([,p])=>p!==page).slice(0,3)){
    const a=anchor('',path+'/')
    const img=photo(src+'.webp')
    img.loading='lazy'
