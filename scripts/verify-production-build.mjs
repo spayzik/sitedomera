@@ -134,17 +134,24 @@ async function verify() {
   const allowedExtensions = new Set(['.html', '.css', '.js', '.json', '.svg', '.jpg', '.jpeg', '.png', '.webp', '.avif', '.woff2', '.txt', '.xml', '.ico', '.webmanifest'])
   const blockedText = /__SITE_[A-Z_]+__|AVITO_CLIENT_SECRET|AVITO_CLIENT_ID|client_secret|access_token|Authorization:\s*Bearer|api\.telegram\.org\/bot|TELEGRAM_BOT_TOKEN|FTP_PASSWORD|SFTP_PASSWORD|-----BEGIN [^-]*PRIVATE KEY-----|sourceMappingURL|\bdomera\.ru\b|\blocalhost\b|\b127\.0\.0\.1\b|(?:[a-z]:[\\/]Users[\\/]|\/home\/[^/\s]+\/|file:\/\/)/i
   const textExtensions = new Set(['.html', '.css', '.js', '.json', '.txt', '.xml', '.svg'])
+  const reviewedVideos = new Map([
+    ['concept/catalog/materials.mp4', 'ffbae91c0f446b1ff8095b35e5526f257ddc82232cf5a6a80f207161f72ecd6c'],
+    ['concept/interiors.mp4', '00dbc487c88be74669c810e2115a5140a5f27ebdb9f6728e76b21e5fedf20366'],
+    ['concept/living-reveal.mp4', '11c09a36bbf9b3dc061efcb4d71258d588e0ffb18ea133c0ffa6fecb18dc9e4e'],
+    ['concept/montazh/media/video-lighting.mp4', '759afc6efc33a7497ca4684c225f4f77939b3257590dd0a26e066c86224e61c6'],
+    ['concept/montazh/media/video-wood.mp4', 'fbbbf9ff38b31cbf03a2d6510f1e025c67138323ac11abf87b6f2f5a30b8b79c'],
+    ['concept/showroom/room.mp4', 'a8053f741c78e305c7157dc5c281ef3973ae00d094b87cfd8b4cacf30950ebd6'],
+    ['concept/showroom/warehouse-delivery.mp4', '7e111608b341a6aae6facb1eca66bdb74100aa1ec713c794c064ce2ff4799666'],
+  ])
   const files = await filesUnder(dist)
   for (const file of files) {
     const path = relative(dist, file).replaceAll('\\', '/')
     const parts = path.toLowerCase().split('/')
     assert(!parts.some((part) => blockedParts.has(part)), `Source/private directory in dist: ${path}`)
     assert(!parts.some((part) => /^\.env(?:\.|$)/.test(part)), `Environment file in dist: ${path}`)
-    if (path === 'concept/showroom/warehouse-delivery.mp4') {
-      assert.equal(createHash('sha256').update(await readFile(file)).digest('hex'), '7e111608b341a6aae6facb1eca66bdb74100aa1ec713c794c064ce2ff4799666', 'Unreviewed showroom video')
-    } else if (path === 'concept/interiors.mp4') {
+    if (reviewedVideos.has(path)) {
       const digest = createHash('sha256').update(await readFile(file)).digest('hex')
-      assert.equal(digest, '00dbc487c88be74669c810e2115a5140a5f27ebdb9f6728e76b21e5fedf20366', 'Unreviewed concept video')
+      assert.equal(digest, reviewedVideos.get(path), 'Unreviewed video: ' + path)
     } else {
       assert(allowedExtensions.has(extname(path).toLowerCase()), `Unreviewed file type in dist: ${path}`)
     }
