@@ -240,7 +240,7 @@ html body header.top-shelf #menu{width:33px}
 .reading img{aspect-ratio:1.1}
 .reading span{font-size:17px;padding:0}
 }
-@media(max-width:410px){.top-shelf html body header.top-shelf .at-actions button{min-width:30px}}
+
 @media(max-width:355px){html body .atelier header.top-shelf .brand svg{display:none}html body header.top-shelf .brand{font-size:12px}}
 html body #root #products #materials-list a{gap:14px;min-height:50px;border-top:0!important;padding:8px 10px;border-radius:6px;transition:background .22s}
 html body #root #products #materials-list a:is([aria-current],:hover){background:#eae0d4!important}
@@ -402,3 +402,88 @@ html:has(.enlarge[open]){overflow:hidden}
 .inspect-grain:hover{background:#ebdece}
 .finish-photo .render-tag{bottom:23px}
 @media(max-width:480px){.inspect-grain{font-size:12px;padding:0 12px;right:10px;bottom:10px}.finish-photo .render-tag{left:10px;bottom:18px;font-size:11px;padding:5px 8px}}
+
+/* Product text inherited the dark storefront's ink on the preview's light canvas. */
+html[data-theme="light"] body #root .product-page .material-editorial p,
+html[data-theme="light"] body #root .product-page .product-estimate :is(output,small,strong) {
+  color: #493c32 !important;
+}
+html[data-theme="light"] body #root .product-page details.product-estimate {
+  background: #f3ede6 !important;
+  color: #302720 !important;
+  border: 0;
+  padding: 10px clamp(14px, 2vw, 28px) 20px;
+}
+html body #root .product-estimate :is(summary, output, label) {font-size: 15px}
+html body #root .product-estimate-fields {margin: 12px 0 16px}
+html body #root .product-estimate-fields input {font-size: 16px}
+html body #root .product-estimate-result {gap: 16px; align-items: center}
+html body #root .product-estimate-result output {line-height: 1.55}
+html body #root .product-buy-actions :is(a,button),
+html body #root .commerce-card-body :is(button,a) {touch-action: manipulation}
+html body #root .catalog-page-content .hero-eyebrow,
+html body #root .catalog-page-content .catalog-page-lead {margin: 0}
+html[data-theme] body #root .catalog-page-hero.catalog-page-hero-index .catalog-page-cta a.btn {
+  min-height: 44px;
+  transition: border-color .2s ease;
+}
+html[data-theme] body #root .catalog-page-hero.catalog-page-hero-index .catalog-page-cta a.btn:hover {border-color: white !important}
+html body .cinema-frame .tour-skip {
+  position: absolute;
+  left: 5vw;
+  top: max(115px, 14vh);
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid #ffffff65;
+  border-radius: 30px;
+  background: #211710c9 !important;
+  color: #fff !important;
+  font: 500 14px Manrope, sans-serif;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce){
+  .cinema-frame .tour-skip {display:none}
+}
+@media (max-width: 760px) {
+  html body #root[data-path="/privacy/"] h1 {font-size: min(7.5vw, 42px) !important; line-height: 1.18}
+  html[data-theme] body #root #catalog.catalog-page-hero-index .catalog-page-content h1 {text-align: left !important; text-wrap: balance; letter-spacing: -.042em !important}
+  html body #root .catalog-page-hero-index .catalog-page-cta {gap: 4px; margin-top: 12px}
+  html body #root .product-estimate-result {align-items: stretch; flex-direction: column}
+  html body #root .product-estimate-result a {justify-content: center}
+  html body #root .product-page .material-editorial p {line-height: 1.6}
+  html body #root .analytics-banner .analytics-banner-copy {padding: 10px 14px 5px; gap: 4px}
+  html body #root .analytics-banner .analytics-banner-title {font: 550 16px/1.35 Manrope, sans-serif !important; margin: 0}
+  html body #root .analytics-banner .analytics-banner-title span {width: 24px; height: 24px}
+  html body #root .analytics-banner .analytics-banner-copy p {font-size: 13px; line-height: 1.4; margin: 4px 0 0}
+  html body #root .analytics-banner .analytics-banner-copy a {min-height: 28px; padding: 0}
+  html body #root .analytics-banner .analytics-choices {padding: 8px 14px; gap: 8px}
+  html body #root .analytics-banner .analytics-choices button {min-height: 44px}
+}
+/* Keep the floating actions away from the consent controls. */
+html body:has(.analytics-banner) #root :is(.messenger-fab, .tg-fab, .floating-cart) {display: none !important}
+html body #root .product-page .product-quantity {background: transparent !important; width: fit-content}
+html body #root .product-page .product-quantity [role=group] {min-height: 46px}
+html body #root .product-page .product-quantity button {min-width: 44px}
+html body #root .catalog-page-hero-index .motion-toggle {min-height: 44px}
+html body #root .catalog-page-hero-index .catalog-page-content .hero-eyebrow {letter-spacing: .06em}
+html[data-theme=dark] body #root #products .materials-toggle,
+html[data-theme=dark] body #root #products #materials-list a {color: #f3ede6 !important}
+html[data-theme=dark] body #root #products #materials-list a:is([aria-current],:hover) {background: #48382c !important}
+@media (max-width: 760px) {
+  html body #root .analytics-banner {background: #fffcf8 !important}
+  html body #root .catalog-filter-controls :is(input, select) {font-size: 16px}
+  html body #root .tg-fab {width: 44px; height: 44px; right: 10px; bottom: max(14px, env(safe-area-inset-bottom))}
+  html body #root .floating-cart {max-width: calc(100vw - 130px)}
+  html body .atelier header.top-shelf .at-actions button {min-width: 36px; position: relative; gap: 0}
+  html body .atelier header.top-shelf .at-actions button span:not(:empty) {
+    position: absolute; top: 0; right: 0; padding: 1px 3px;
+    background: #593f30; color: white; border-radius: 12px;
+    font: 600 10px/13px Manrope,sans-serif;
+  }
+  html body .atelier header.top-shelf .catalog-direct {padding-inline: 5px; min-height: 44px}
+  html body .atelier header.top-shelf #menu {width: 36px}
+}
+@media (max-width: 355px) {
+  html body .atelier header.top-shelf .at-actions button {min-width: 31px}
+  html body .atelier header.top-shelf .catalog-direct {padding-inline: 2px}
+}

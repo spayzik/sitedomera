@@ -57,6 +57,17 @@
   before.before(block)
   if(location.hash==='#tour')requestAnimationFrame(()=>block.scrollIntoView({behavior:'instant'}))
   const frame=block.firstChild,v=frame.firstChild,info=frame.lastChild
+  const skip=document.createElement('button')
+  skip.type='button'
+  skip.className='tour-skip'
+  skip.textContent='Пропустить тур ↓'
+  skip.onclick=()=>{
+   const next=before.querySelector('h2, h3')||before
+   if(!next.hasAttribute('tabindex'))next.tabIndex=-1
+   next.focus({preventScroll:true})
+   before.scrollIntoView({behavior:'instant',block:'start'})
+  }
+  frame.append(skip)
   v.poster=base+'showroom/overview.webp';v.src=base+'showroom/room.mp4'
   const load=new IntersectionObserver(([e])=>{if(e.isIntersecting){v.preload='auto';load.disconnect()}},{rootMargin:'900px'})
   load.observe(block)

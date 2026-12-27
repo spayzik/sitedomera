@@ -87,7 +87,7 @@ document.addEventListener('keydown',e=>{
 const actions=el('div','at-actions')
 const compare=el('button','at-count')
 compare.setAttribute('aria-label','Сравнение материалов')
-compare.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 20V10h4v10zM10 20V4h4v16zM16 20V7h4v13z"/></svg><span>0</span>'
+compare.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 20V10h4v10zM10 20V4h4v16zM16 20V7h4v13z"/></svg><span></span>'
 actions.append(compare)
 for(const key of ['theme-switch','cart-btn']){
   const original=root.querySelector('.'+key)
@@ -98,6 +98,7 @@ for(const key of ['theme-switch','cart-btn']){
   function refresh(){
     proxy.innerHTML=original.innerHTML
     proxy.title=original.title
+    proxy.setAttribute('aria-label',original.getAttribute('aria-label')||original.title)
   }
   refresh()
   new MutationObserver(refresh).observe(original,{childList:true,subtree:true,characterData:true,attributes:true})
@@ -206,7 +207,7 @@ async function ensureCatalog(){
  return catalogLoad
 }
 function paintSelection(){
- compare.lastElementChild.textContent=selected.length
+ compare.lastElementChild.textContent=selected.length||""
  strip.hidden=!selected.length
  strip.textContent='Сравнить материалы  ·  '+selected.length+'  ↗'
  for(const btn of document.querySelectorAll('.at-add')){
