@@ -89,7 +89,7 @@ const compare=el('button','at-count')
 compare.setAttribute('aria-label','Сравнение материалов')
 compare.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 20V10h4v10zM10 20V4h4v16zM16 20V7h4v13z"/></svg><span></span>'
 actions.append(compare)
-for(const key of ['theme-switch','cart-btn']){
+for(const key of ['cart-btn']){
   const original=root.querySelector('.'+key)
   if(!original)continue
   const proxy=el('button','at-'+key)
@@ -105,13 +105,13 @@ for(const key of ['theme-switch','cart-btn']){
   actions.append(proxy)
 }
 menu.before(actions)
-document.body.prepend(chrome)
+document.body.prepend(chrome);nav.hidden=true
 const hasCatalog=!!root.querySelector('.catalog-page-hero')
 const main=root.querySelector('main')
 const page=route.split('/')[1]
 const covers={
   showroom:['showroom/consultation.jpg','Шоурум в Москве','Алтуфьевское шоссе, 37, стр. 1','Спланировать визит'],
-  proekty:['catalog/rooms/studio-stone.webp','Интерьеры','От идеи до выбора фактуры','Смотреть проекты'],
+  proekty:['montazh/media/photo-24.webp','Проекты','Монтаж ДЕКОРАЙ','Смотреть проекты'],
   partners:['catalog/rooms/studio-office.webp','Партнёрам','Дизайнерам, дилерам и строительным компаниям','Выбрать формат'],
   opt:['showroom/warehouse-delivery.webp','Панели оптом','Индивидуальные условия для вашего объекта','Узнать условия'],
   dizayneram:['catalog/rooms/studio-oak.webp','Дизайнерам','Образцы и материалы для комплектации интерьера','О сотрудничестве'],
@@ -271,7 +271,7 @@ compare.onclick=()=>showComparison()
 panel.onclick=e=>{if(e.target===panel)panel.close()}
 paintSelection()
 function layout(){
- if(page==='proekty')main.querySelector('.page-intro')?.before(lookbook())
+ if(page==='proekty'){const ideas=lookbook();ideas.prepend(el('h2',null,'Идеи интерьера · визуализации'));main.prepend(ideas)}
  if(page==='primerka'||page==='kalkulyator'){
   const fitting=page==='primerka'
   const block=el('div','at-workbench')
@@ -308,7 +308,7 @@ function layout(){
  if(purchase){
    const tools=el('div','at-product-tools')
    if(main.querySelector('.product-gallery img'))attach(tools,route.slice(1))
-   tools.append(anchor('Примерка ↗','primerka/'),anchor('Расчёт ↗','kalkulyator/'))
+   const fitting=purchase.querySelector('a[href*="primerka/?material"]');if(fitting)tools.append(anchor('Расчёт','kalkulyator/'+fitting.search))
    purchase.querySelector('.material-description')?.after(tools)
    const sample=main.querySelector('.product-gallery img')
    if(sample){
@@ -370,9 +370,10 @@ function layout(){
 let pending=false,started=false
 function sync(){
  pending=false
+ if(!document.documentElement.dataset.ready)return
  if(!started){
    started=true
-   layout()
+   layout();window.dispatchEvent(new Event('store-layout'))
  }
  update()
  decorate()
@@ -380,5 +381,6 @@ function sync(){
 new MutationObserver(()=>{
  if(!pending){pending=true;requestAnimationFrame(sync)}
 }).observe(root,{childList:true,subtree:true})
+window.addEventListener('store-ready',()=>requestAnimationFrame(sync))
 window.addEventListener('load',()=>{if(!started)requestAnimationFrame(()=>requestAnimationFrame(sync))})
 })()

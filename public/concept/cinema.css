@@ -10,7 +10,8 @@ html body #drawer button{position:absolute;top:14px;right:22px;color:inherit;bac
 @keyframes enter-side{from{transform:translateX(100%)}}
 @keyframes unfold{from{opacity:0;transform:translateY(18px)}}
 }
-html body .cinema-tour{position:relative;height:1100svh;padding:0;margin:0;width:100%;background:#291e15}
+html body.home29 .cinema-tour{height:290svh}
+html body .cinema-tour{position:relative;height:620svh;padding:0;margin:0;width:100%;background:#291e15}
 .cinema-frame{position:sticky;top:0;height:100svh;overflow:hidden;color:white;isolation:isolate}
 .cinema-frame video,.cinema-frame:after,.catalog-motion{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .cinema-frame:after{content:'';background:linear-gradient(transparent 46%,#120c08ca);z-index:-1}
@@ -314,36 +315,11 @@ html body #root .reading-page .reading-body :is(td,th){line-height:1.55}
 .editorial-home .showcase-intro{z-index:1;max-width:fit-content}
 .editorial-home .screen::after{background:linear-gradient(90deg,#150e0bd4,transparent 83%),linear-gradient(0deg,#140a0466,transparent 25%)}
 #works,#materials{scroll-margin-top:16px}
-.built,.detail-guide{margin-block:var(--gap)}
+
 .intro-row,.workbar,.also,.also a,.enlarge div{display:flex;align-items:center;gap:20px}
 .intro-row{justify-content:space-between;align-items:end}
 .intro-row>p,.room-story p,.detail-guide details p,.trade p{font:400 clamp(15px,1.15vw,20px)/1.58 Manrope;color:#605348;max-width:42ch;margin:0}
 .editorial-home :is(.built,.detail-guide,.trade) h2{font-size:clamp(34px,4vw,82px);line-height:1.13}
-.installation-examples-head{flex-wrap:wrap;justify-content:space-between;align-items:end;gap:.75rem;display:flex}
-.installation-examples-head p{color:var(--muted);margin-top:.45rem}
-.installation-carousel-nav{gap:.45rem;display:flex}
-.installation-gallery{--card-width:clamp(13rem, 34vw, 25rem);--travel:clamp(7rem, 21vw, 19rem);height:calc(var(--card-width) * 1.125 + 1.5rem);perspective:950px;isolation:isolate;touch-action:pan-y pinch-zoom;margin-top:1rem;position:relative;overflow:clip}
-.installation-gallery:focus-visible{outline:1px solid var(--accent-light);outline-offset:3px}
-.installation-work-card{top:.65rem;left:calc(50% - var(--card-width) / 2);width:var(--card-width);transform:translateX(calc(var(--offset) * var(--travel))) translateZ(calc(var(--distance) * -105px)) rotateY(var(--tilt));opacity:calc(1 - var(--distance) * .22);position:absolute}
-.installation-work-card[data-current=true]{filter:drop-shadow(0 .55rem 1rem #070503a0)}
-.installation-work-button{text-align:left;border:1px solid var(--line);width:100%;color:var(--ink);background:var(--surface);border-radius:.65rem;flex-direction:column;padding:0;display:flex;overflow:hidden}
-.installation-work-button:focus-visible{outline:2px solid var(--accent-light);outline-offset:-3px}
-.installation-work-image{aspect-ratio:4/4.5;background:var(--bg);flex:none;width:100%;position:relative}
-.installation-work-image img{object-fit:cover;width:100%;height:100%;display:block;position:absolute;top:0;bottom:0;left:0;right:0}
-.installation-work-icon{color:#fff;background:#0f0b08c2;border:1px solid #ffffff52;border-radius:50%;place-items:center;width:44px;height:44px;display:grid;position:absolute;bottom:.8rem;right:.8rem}
-.installation-work-card:not([data-current=true]) .installation-work-icon{display:none}
-.installation-work-caption{text-align:center;min-height:4.5rem;padding:.65rem 1rem .5rem}
-.installation-work-caption span{color:var(--accent-light);margin-bottom:.28rem;font-size:.79rem;display:block}
-.installation-work-caption h3{font:500 1.05rem/1.35 var(--font);margin:0}
-.line-link,.detail-guide details a,.trade a{display:inline-block;margin-top:24px;padding-bottom:5px;border-bottom:1px solid}
-.enlarge{background:#211c18;border:0;color:white;width:min(940px,96vw);padding:0}
-.enlarge::backdrop{background:#17100de8}
-.enlarge img{height:72svh;object-fit:contain}
-.enlarge>button{position:absolute;top:10px;right:10px;background:#231a16bb}
-.enlarge div{padding:10px 16px;justify-content:space-between}
-.enlarge button{flex:none}
-.enlarge p{margin:0;color:white}
-html:has(.enlarge[open]){overflow:hidden}
 .room-view,.render-tag{position:absolute;inset:0}
 .render-tag{inset:auto auto 15px 15px;color:white;background:#211811ad;padding:6px 12px;font-size:12px}
 .room-story{margin:26px 0}

@@ -1,0 +1,309 @@
+(()=>{
+const $=(s,p=document)=>p.querySelector(s),all=(s,p=document)=>Array.from(p.querySelectorAll(s))
+const items=window.materials, num=x=>Number(x).toLocaleString('ru-RU',{maximumFractionDigits:2}),rub=x=>num(x)+' ₽'
+const categories=[['derevo','Под дерево','wood'],['bambuk-pod-kamen','Бамбук под камень','bamboo_stone'],['tkan','Под ткань','fabric'],['metall','Металл','metal'],['gibkiy-kamen','Гибкий камень','flexible_stone'],['reyki','Декоративные рейки','slats'],['profili','Профили','profiles'],['kozha','Под кожу','leather'],['soft-touch','Софт-тач','soft'],['shtukaturka','Штукатурка','plaster'],['shelk','Шёлк','silk']]
+const query=new URLSearchParams(location.search)
+function read(key,initial){try{return JSON.parse(sessionStorage.getItem('decoray.'+key))||initial}catch{return initial}}
+function save(key,value){try{sessionStorage.setItem('decoray.'+key,JSON.stringify(value))}catch{}}
+let state=read('wall',{id:items[0].id,width:3.6,height:2.7,profile:'dark',light:100})
+const campaign=Object.fromEntries([...query].filter(([k])=>/^utm_(medium|source|content|term|campaign)$|^yclid$/.test(k)))
+if(Object.keys(campaign).length)save('campaign',campaign)
+const find=id=>items.find(x=>x.id===id)
+if(!find(state.id))state.id=items[0].id
+if(find(query.get('material'))){
+ state.id=query.get('material')
+ for(const k of ['width','height'])if(+query.get(k)>0&&+query.get(k)<=100)state[k]=+query.get(k)
+ if(['none','silver','dark'].includes(query.get('profile')))state.profile=query.get('profile')
+ if(query.has('orientation'))state.horizontal=query.get('orientation')==='horizontal'
+ save('wall',state)
+}
+const initial=()=>state.active||query.has('width')?{width:String(state.width),height:String(state.height),horizontal:!!state.horizontal,light:state.light,profile:state.profile}:{}
+window.storeWall={initial,seam(r,a,i){
+ const x=find(r.material)
+ if(!x?.width)return 1
+ const width=Number((r.horizontal?r.height:r.width).replace(',','.'))*1000
+ const pos=(r.horizontal?i:a)*width
+ const join=Math.round(pos/x.width)*x.width
+ return join>0&&join<width?Math.abs(join-pos)/width:1
+}}
+function tool(path,id=state.id){
+ const params=new URLSearchParams({material:id})
+ if(state.active)Object.entries({width:state.width,height:state.height,orientation:state.horizontal?'horizontal':'vertical',profile:state.profile}).forEach(([k,v])=>params.set(k,v))
+ return path+'?'+params
+}
+function icons(root){
+ const it=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),list=[]
+ while(it.nextNode())if(/[↗→←↓]/.test(it.currentNode.data)&&!it.currentNode.parentElement.closest('script,style,textarea,option,svg'))list.push(it.currentNode)
+ for(const node of list){
+  node.replaceWith(...node.data.split(/([↗→←↓])/).map(ch=>{
+   if(!/^[↗→←↓]$/.test(ch))return ch
+   const icon=document.createElement('span')
+   icon.innerHTML='<svg class="arr" aria-hidden="true" viewBox="0 0 24 24" style="transform:rotate('+({'↗':-45,'→':0,'←':180,'↓':90}[ch])+'deg)"><path d="M3 12h17m-7-7 7 7-7 7" /></svg>'
+   return icon.firstChild
+  }))
+ }
+}
+const motion=matchMedia('(prefers-reduced-motion: reduce)')
+window.observeFilm=(movie,button)=>{
+ if(movie.dataset.bound)return
+ movie.dataset.bound='1'
+ let manual=false,visible=false
+ function sync(){
+  if(!visible||document.hidden||manual||motion.matches)movie.pause()
+  else movie.play().catch(()=>{})
+ }
+ new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(movie)
+ button.onclick=()=>{manual=!movie.paused;if(manual)movie.pause();else movie.play().catch(()=>button.hidden=true)}
+ const label=()=>button.textContent=movie.paused?'Смотреть видео':'Пауза'
+ movie.onpause=label;movie.onplay=()=>{movie.classList.add('running');label()}
+ movie.onerror=()=>{movie.classList.remove('running');button.hidden=true}
+ document.addEventListener('visibilitychange',sync);motion.addEventListener('change',sync)
+}
+function mount(){
+ const root=$('#root'),base=root?.dataset.assetBase||'./',page=root?.dataset.path||'/',home=!root
+ const local=s=>base+s
+ const product=items.find(p=>'/'+p.path===page)
+ const target=product||find(state.id)
+ const route='https://yandex.ru/maps/org/55177309503/',phone='tel:+79774760888',tg='https://t.me/decorayRF'
+ const link=(name,url)=>'<a href="'+(/^(https|tel:)/.test(url)?url:local(url))+'">'+name+'</a>'
+ const main=[['Проекты','proekty/'],['Примерка','primerka/'],['Шоурум','showroom/'],['Партнёрам','partners/']]
+ const more=[['Монтаж и замер','montazh/'],['Доставка и оплата','dostavka/'],['Образцы','obraztsy/'],['Статьи','news/'],['О компании','o-kompanii/'],['Отзывы','otzyvy/'],['Контакты','kontakty/'],['Сотрудничество','partners/']]
+ const contacts=[['+7 977 476-08-88',phone],['Telegram',tg],['WhatsApp','https://wa.me/79774760888']]
+ const links=a=>a.map(x=>link(...x)).join('')
+ const sample=slug=>local(items.find(p=>p.category===slug&&p.src).src)
+ const header=document.createElement('div')
+ header.className='mast'
+ header.innerHTML=`<a href="${base}" class="wordmark"><svg width="26" height="31" viewBox="0 0 43 48" aria-hidden="true"><path d="M2 46V14L15 5v41M8 46V9l22 16v21M21 46V2l20 16v28M21 12l14 11v23"/></svg>ДЕКОРАЙ</a>
+ <button class="choose" aria-expanded="false" aria-controls="shelf">Каталог</button>
+ <nav>${links(main)}</nav><div class="operations">${link(...contacts[0])}${link('Рассчитать проект','kalkulyator/')}
+ <button class="balance" aria-label="Сравнить материалы"><svg viewBox="0 0 24 24"><path d="M5 19V9m7 10V3m7 16V6"/></svg></button>
+ <button class="bag" aria-label="Открыть подборку"><svg viewBox="0 0 24 24"><path d="M4 7h16l1 14H3zM8 9V5a4 4 0 0 1 8 0v4"/></svg><sup></sup></button>
+ <button class="more" aria-label="Меню" aria-controls="menu29" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M1 8h22M1 16h22"/></svg></button></div>
+ <div id="shelf" hidden>${link('Все материалы ↗','catalog/')}${categories.map(([s,n])=>link('<img loading="lazy" alt="" src="'+sample(s)+'">'+n,'catalog/'+s+'/')).join('')}</div>
+ <div id="menu29" hidden>${links([...main,...more,['Дизайнерам','dizayneram/'],['Оптом','opt/'],['Рассчитать проект','kalkulyator/'],...contacts])}<button class="compare-more">Сравнение</button></div>`
+ document.body.prepend(header)
+ let opened
+ function close(focus){if(!opened)return;$('#'+opened.getAttribute('aria-controls')).hidden=true;opened.ariaExpanded='false';if(focus)opened.focus();opened=null}
+ for(const btn of all('button[aria-controls]',header))btn.onclick=()=>{
+  const was=opened===btn;close()
+  if(!was){opened=btn;btn.ariaExpanded='true';const panel=$('#'+btn.getAttribute('aria-controls'));panel.hidden=false;panel.querySelector('a').focus({preventScroll:true})}
+ }
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close(true)})
+ document.addEventListener('click',e=>{if(!header.contains(e.target)||e.target.closest('a'))close()})
+ document.addEventListener('focusin',e=>{if(!header.contains(e.target))close()})
+ function open(type){
+  close()
+  const b=$(type==='bag'?'#root .cart-btn':'.atelier .at-count')
+  if(b)b.click()
+  else location.href=local('catalog/#'+type)
+ }
+ $('.bag',header).onclick=()=>open('bag')
+ $('.balance',header).onclick=$('.compare-more',header).onclick=()=>open('compare')
+ const updateCount=()=>{try{$('.bag sup',header).textContent=JSON.parse(localStorage.getItem('domera-cart-v1')||'[]').reduce((n,x)=>n+x.qty,0)||''}catch{}}
+ updateCount();addEventListener('pageshow',updateCount)
+ document.addEventListener('click',()=>setTimeout(updateCount,180))
+ if(['#bag','#compare'].includes(location.hash)&&!home)open(location.hash.slice(1))
+ const foot=document.createElement('footer')
+ foot.className='end29'
+ foot.innerHTML='<div>'+[['Каталог',[['Все материалы','catalog/'],...categories.slice(0,5).map(([s,n])=>[n,'catalog/'+s+'/'])]],['Покупателям',[...more.slice(0,3),['Расчёт','kalkulyator/'],main[1]]],['Компания',[...more.slice(3,7),main[0]]],['Партнёрам',[more[7],['Дизайнерам','dizayneram/'],['Оптовикам','opt/']]],['Контакты',[...contacts,['Москва, Алтуфьевское шоссе, 37, стр. 1 ↗',route]]]].map(([n,arr],i)=>'<details '+(innerWidth>760||i===4?'open':'')+'><summary>'+n+'</summary>'+links(arr)+(i===4?'<span>Пн–Пт 11–20 · Сб 11–17<br>Вс — выходной</span>':'')+'</details>').join('')+'</div><div><b>ДЕКОРАЙ</b>'+link('Политика конфиденциальности','privacy/')+link('Условия приобретения','usloviya-priobreteniya/')+'</div>'
+ document.body.append(foot)
+ if(home||page==='/proekty/'){
+ const section=home?$('#projects'):document.createElement('section')
+ if(!home){section.className='wrap';$('#page-content').prepend(section)}
+ const works=window.installations
+ const scenes=[[0,'Дерево и свет','derevo'],[2,'ТВ-зона','bambuk-pod-kamen'],[5,'Панели и рейки','reyki']]
+ section.innerHTML='<div class="pair"><h2>Панели в готовых интерьерах</h2>'+link(home?'Все проекты ↗':'Монтаж в деталях ↗',home?'proekty/':'#works')+'</div><div class="finished">'+scenes.map(([i,name])=>'<button><img loading="lazy" alt="'+works[i].name+'" src="'+local(works[i].src)+'"><b>'+name+' ↗</b></button>').join('')+'</div>'
+ const dlg=document.createElement('dialog');dlg.className='big-work';document.body.append(dlg)
+ dlg.innerHTML='<button aria-label="Закрыть">×</button><img><h3></h3><div class="choices"><button>Предыдущий</button><button>Следующий</button><a>Похожие материалы</a><a class="action">Хочу похожий интерьер</a></div>'
+ let idx=0
+ function show(i){
+  idx=(i+scenes.length)%scenes.length
+  const [k,,slug]=scenes[idx],{src,name}=works[k]
+  $('img',dlg).src=local(src);$('h3',dlg).textContent=$('img',dlg).alt=name
+  $('a',dlg).href=local('catalog/'+slug+'/')
+  $('.action',dlg).href=tg+'?text='+encodeURIComponent('Хочу похожий интерьер. '+name+' '+new URL(local(src),location.href))
+  if(!dlg.open)dlg.showModal()
+ }
+ all('.finished button',section).forEach((btn,i)=>btn.onclick=()=>show(i))
+ all('button',dlg).forEach((btn,i)=>btn.onclick=()=>i?show(idx+(i===1?-1:1)):dlg.close())
+ dlg.onkeydown=e=>{if(e.key==='ArrowRight')show(idx+1);if(e.key==='ArrowLeft')show(idx-1)}
+ }
+ if(home){
+ const v=$('.reel video');if(!motion.matches)v.autoplay=true
+ v.onended=()=>{if(!motion.matches){v.currentTime=4;v.play().catch(()=>{})}}
+ observeFilm(v,$('.pause'))
+ const minimum=x=>Math.min(...x.map(p=>Math.round(p.price*1e6/(p.width*p.length))))
+ $('#minimum').textContent='От '+rub(minimum(items.filter(p=>p.sheet&&p.category!=='gibkiy-kamen')))+'/м²'
+ $('.swatch-grid').innerHTML=categories.slice(0,7).map(([s,n,pic],i)=>{
+  const group=items.filter(x=>x.category===s),sheets=group.filter(x=>x.sheet)
+  const price=sheets.length?rub(minimum(sheets))+'/м²':rub(Math.min(...group.map(x=>x.price)))+'/шт.'
+  const image=['rooms/studio-oak.webp','rooms/studio-stone.webp','rooms/interior-fabric.webp','rooms/reference-jspj4080.webp','hero/collection-flexible_stone-mobile.webp','hero/collection-slats-mobile.webp','hero/collection-profiles-mobile.webp'][i]
+  return link('<img loading="lazy" alt="" src="catalog/'+image+'"><span>'+n+' ↗</span><small>'+group.length+' в каталоге · от '+price+'</small>','catalog/'+s+'/')
+ }).join('')
+ wall()
+ }else{
+ const film=$('.catalog-motion')
+ if(film)observeFilm(film,$('.motion-toggle'))
+ inside(root,product,base)
+ }
+ document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href]');if(!a||a.origin!==location.origin)return
+  const url=new URL(a.href)
+  if(/\/(primerka|kalkulyator)\/$/.test(url.pathname)&&(url.searchParams.has('material')||(product||find(state.id)).sheet&&(state.active||product))){
+   const id=url.searchParams.get('material')||product?.id||state.id
+   if(find(id)?.sheet)for(const [k,v] of new URL(tool(url.pathname,id),location.href).searchParams)if(!url.searchParams.has(k))url.searchParams.set(k,v)
+  }
+  if(url.pathname!==location.pathname)for(const [k,v] of Object.entries(read('campaign',{})))if(!url.searchParams.has(k))url.searchParams.set(k,v)
+  if(a.href!==url.href)a.href=url
+ },true)
+ if(home)icons(document.body);else [header,foot,...all('.at-cover,.at-workbench,.at-look,.wrap')].forEach(icons)
+}
+function wall(){
+ const {rooms,paint,layout,make}=wallEngine
+ const selected=['C807601-36','8418-P','671-A227','JSPJ4080'].map(s=>items.find(x=>(x.sku||x.name)===s))
+ if(find(state.id)?.sheet&&!selected.includes(find(state.id)))selected.push(find(state.id))
+ if(!selected.includes(find(state.id)))state.id=selected[0].id
+ const canvas=$('.studio29 canvas'),ctx=canvas.getContext('2d'),texture=$('.studio29 img'),buffer=document.createElement('canvas')
+ buffer.width=canvas.width;buffer.height=canvas.height
+ const room=new Image();room.src='catalog/rooms/interior-bedroom.webp'
+ const buttons=selected.map(x=>{
+  const b=document.createElement('button');b.title=x.name;b.innerHTML='<img src="'+x.src+'" alt="'+x.name+'">'
+  b.onclick=()=>{state.id=x.id;update()};$('.samples').append(b);return b
+ })
+ let mode=0,frame
+ const modes=all('.modes button')
+ modes.forEach((b,i)=>b.onclick=()=>{mode=i;render()})
+ $('#show-joint').onclick=()=>modes[2].click()
+ function render(){
+  const p=find(state.id)
+  modes.forEach((b,i)=>b.ariaPressed=String(i===mode))
+  canvas.hidden=mode===1;texture.hidden=mode!==1
+  $('.studio29 span').textContent=['Визуализация','Фактура','Схема стыка'][mode]
+  if(texture.getAttribute('src')!==p.src)texture.src=p.src
+  if(!texture.naturalWidth||!room.naturalWidth||mode===1)return
+  cancelAnimationFrame(frame)
+  frame=requestAnimationFrame(()=>{
+   const {width:w,height:h}=canvas
+   if(mode===2){
+    for(let i=0;i<2;i++)ctx.drawImage(texture,i*w/2,0,w/2,h)
+    const grad=ctx.createLinearGradient(w/2-4,0,w/2+4,0)
+    grad.addColorStop(0,'#2c221b');grad.addColorStop(.55,state.profile==='silver'?'#fffcf4':'#58534e');grad.addColorStop(1,state.profile==='silver'?'#8a847a':'#171614')
+    ctx.fillStyle=grad;const width=state.profile==='none'?1:8;ctx.fillRect((w-width)/2,0,width,h)
+   }else{
+    ctx.drawImage(room,0,0,w,h)
+    paint(ctx,buffer,texture,{...make(p.id,rooms[1].wall,1),profile:state.profile,width:String(state.width),height:String(state.height),horizontal:!!state.horizontal,light:state.light},w,h)
+   }
+  })
+ }
+ texture.onload=room.onload=render
+ const numbers=all('.dimensions input[type=number]'),sliders=all('.dimensions input[type=range]')
+ for(const [i,key] of ['width','height'].entries()){
+  numbers[i].value=sliders[i].value=state[key]
+  numbers[i].oninput=()=>{if(numbers.some(n=>!n.value||!n.validity.valid)){ $('#estimate').textContent='Укажите размеры от 0,1 до 12 м';$('.wallinfo .choices').hidden=true;return }
+    numbers.forEach((n,j)=>{sliders[j].value=n.value;state[['width','height'][j]]=+n.value});update()}
+  sliders[i].oninput=()=>{numbers[i].value=sliders[i].value;numbers[i].oninput()}
+ }
+ $('#joint').value=state.profile;$('#joint').onchange=e=>{state.profile=e.target.value;update()}
+ function update(){
+  const p=find(state.id),{width:w,height:h}=state
+  state.active=true;save('wall',state)
+  const panel={kind:'panel',dimensions:{widthMm:p.width,lengthMm:p.length}}
+  const count=(w,h)=>layout([{length:String(w),height:String(h)}],'0',panel)
+  const cols=count(state.horizontal?h:w,.01),rows=count(.01,state.horizontal?w:h),qty=cols*rows
+  const sku=p.sku||p.name,price=rub(qty*p.price)
+  buttons.forEach((b,i)=>b.ariaPressed=String(selected[i]===p))
+  $('#product-link').textContent=p.name;$('#product-link').href=p.path
+  $('.spec').textContent='Артикул '+sku+' · '+p.width+' × '+p.length+' мм'
+  $('.quote').textContent=rub(p.price)+' / лист · ≈ '+rub(Math.round(p.price*1e6/(p.width*p.length)))+'/м²'
+  $('#estimate').innerHTML='<div>'+num(w*h)+' м² · Листов '+qty+' · Стыков '+(cols+rows-2)+'</div><strong>'+price+'</strong>'+(rows>1?'<small>Рядов '+rows+'. Нужна подрезка без учёта повторного использования обрезков.</small>':'')
+  $('.wallinfo .choices').hidden=false
+  for(const a of all('[data-tool]'))a.href=tool(a.getAttribute('href').split('?')[0])
+  $('.sample-request').href='obraztsy/?material='+p.id
+  const info=sku+' · '+num(w)+' × '+num(h)+' м · '+qty+' шт. · '+price
+  $('#recap').innerHTML='<img alt="" src="'+p.src+'">'+info
+  $('#draft').href='https://t.me/decorayRF?text='+encodeURIComponent('Прошу уточнить расчёт. '+info+'. '+$('#joint').selectedOptions[0].text)
+  render()
+ }
+ update()
+}
+function inside(root,product,base){
+ const page=root.dataset.path
+ const path=page.split('/')[1]
+ if(product){
+  const sample=$('.product-buy-actions a[href*="obraztsy"]')
+  if(sample)sample.href=base+'obraztsy/?material='+product.id
+  if(product.sheet){
+   const fitting=document.createElement('a')
+   fitting.className='return-material'
+   fitting.textContent='В интерьере'
+   fitting.href=base+'primerka/?material='+product.id
+   $('.product-gallery')?.append(fitting)
+  }
+  const buy=$('.material-purchase')
+  const qty=$('.product-quantity output')
+  if(qty){
+   const sum=document.createElement('strong');sum.className='order-total'
+   qty.parentElement.after(sum)
+   function refresh(){sum.textContent='Итого '+rub(product.price*parseInt(qty.textContent))}
+   new MutationObserver(refresh).observe(qty,{childList:true,characterData:true,subtree:true});refresh()
+  }
+  if(buy&&product.sheet){
+   const spec=document.createElement('p');spec.className='measure'
+   spec.textContent=product.width+' × '+product.length+' мм · '+(product.thickness?product.thickness+' мм · ':'')+num(product.width*product.length/1e6)+' м² в листе'
+   $('h1',buy)?.after(spec)
+  }
+ }
+ if(path==='primerka'||path==='kalkulyator'){
+  const zone=path==='primerka'
+  const back=document.createElement('a');back.className='return-material'
+  const sync=()=>{
+   const inputs=zone?all('input[inputmode=decimal]',root):[$('[aria-label="Ширина стены 1"]',root),$('[aria-label="Высота стены 1"]',root)]
+   const [w,h]=inputs.map(i=>Number(i?.value.replace(',','.')))
+   if(w>0&&h>0&&w<=100&&h<=100){state.width=w;state.height=h;state.active=true}
+   if(zone){
+    const select=all('select',root);const a=select.find(s=>s.querySelector('[value=horizontal]')),b=select.find(s=>s.querySelector('[value=silver]'))
+    if(a)state.horizontal=a.value==='horizontal'
+    if(b)state.profile=b.value
+    state.light=Number($('input[min="55"]',root)?.value||100)
+   }
+   const name=zone?$('.fitting-swatches [aria-pressed=true]')?.title:$('#calculator-material')?.textContent.trim()
+   const selected=items.find(p=>p.name===name)
+   if(selected){state.id=selected.id;back.hidden=false}
+   const item=find(state.id)
+   back.href=base+item.path;back.textContent='К материалу · '+item.name
+   save('wall',state)
+  }
+  const title=$('.at-workbench>div')
+  if(title){title.append(back);back.hidden=!query.has('material');back.href=base+find(state.id).path;back.textContent='К материалу · '+find(state.id).name}
+  root.addEventListener('change',sync);root.addEventListener('input',sync)
+  root.addEventListener('click',()=>setTimeout(sync,80))
+ }
+ if(path==='obraztsy'&&query.has('material')){
+  const p=find(query.get('material'));if(p){
+   const a=document.createElement('a');a.textContent='Запросить образец · '+p.name
+   a.href='https://t.me/decorayRF?text='+encodeURIComponent('Хочу посмотреть образец '+(p.sku||p.name));a.className='action';$('.at-copy')?.append(a)
+  }
+ }
+ if(['opt','dizayneram'].includes(path)){
+  const opt=path==='opt'
+  const form=document.createElement('section');form.className='wrap brief'
+  form.innerHTML='<h2>'+(opt?'Комплектация объекта':'Спецификация проекта')+'</h2><label>Город<input maxlength="60"></label><label>Тип объекта<input maxlength="80"></label><label>'+(opt?'Объём, м²':'Фактуры и артикулы')+'<input maxlength="100"></label><button class="action">Скопировать запрос</button><a href="https://t.me/decorayRF">Перейти в Telegram</a><p role="status">Вставьте запрос в чат с менеджером. Контакты можно указать в переписке.</p>'
+  $('#page-content').prepend(form)
+  $('button',form).onclick=async()=>{
+   const text=[opt?'Интересуют оптовые условия':'Подбираю материалы для проекта',...all('input',form).filter(x=>x.value.trim()).map(x=>x.parentElement.textContent+' — '+x.value)].join('\n')
+   try{await navigator.clipboard.writeText(text);$('p',form).textContent='Текст скопирован. Вставьте его в переписку с менеджером.'}catch{$('p',form).textContent=text}
+  }
+ }
+ function update(){
+  for(const card of all('.commerce-card:not([data-info])',root)){
+   card.dataset.info='1'
+   const p=find(card.getAttribute('aria-labelledby')?.slice(9))
+   if(p?.thickness){const line=document.createElement('span');line.textContent=p.thickness+' мм';$('.commerce-card-meta',card)?.append(line)}
+   const img=$('.commerce-card-sample img',card);if(img&&p)img.alt=p.name
+  }
+ }
+ new MutationObserver(update).observe(root,{childList:true,subtree:true});update()
+}
+if(!document.querySelector('#root')||document.querySelector('.at-next'))mount()
+else window.addEventListener('store-layout',mount,{once:true})
+})()
