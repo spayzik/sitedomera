@@ -48,3 +48,43 @@ html[data-shop] body #root #catalog.catalog-page-hero .catalog-page-content{max-
 }
 html[data-shop][data-theme=light] body #root :is(#top,#partner-application) .hero-eyebrow{color:#65422b!important;opacity:1!important}
 html[data-shop] body.at-tool .mast:not(.floating){background:#30251e!important;color:#fffaf2!important}
+
+/* With a short viewport (including browser zoom), let consent scroll away
+   above the page instead of covering headings and controls. */
+@media(max-height:540px){
+ html[data-shop] body{--notice-height:132px}
+ html[data-shop] body:has(.analytics-banner)::before{
+  content:"";display:block;width:100%;height:var(--notice-height);background:var(--paper)
+ }
+ html[data-shop] body:is(.landing,.at-covered,.at-tool,:has(#catalog.catalog-page-hero)):has(.analytics-banner)::before{
+  height:calc(var(--notice-height) + var(--bar))
+ }
+ html[data-shop] body:has(.analytics-banner) .mast:not(.floating){
+  color:var(--char)!important;background:var(--paper)!important;text-shadow:none!important;border-color:var(--rule)
+ }
+ html[data-shop] body #root .analytics-banner{
+  position:absolute!important;inset:var(--bar) 0 auto!important;
+  width:100%;max-width:none;max-height:var(--notice-height);min-height:var(--notice-height);
+  display:grid;grid-template-columns:1fr auto;align-items:center;
+  border:0;border-bottom:1px solid var(--rule);border-radius:0;box-shadow:none;
+  padding-inline:var(--inset);overflow:auto
+ }
+ html[data-shop] body #root .analytics-banner .analytics-banner-title{display:none}
+ html[data-shop] body #root .analytics-banner .analytics-banner-copy{padding:8px 0}
+ html[data-shop] body #root .analytics-banner .analytics-banner-copy p{font-size:14px;line-height:1.35;margin:0 0 6px}
+ html[data-shop] body #root .analytics-banner>.analytics-choices{
+  padding:6px 0 6px 14px;display:grid;grid-template-columns:1fr;gap:6px;border:0
+ }
+ html[data-shop] body #root .analytics-banner>.analytics-choices button{min-width:120px;padding:8px 12px}
+ html[data-shop] body.landing:has(.analytics-banner) .reel{
+  height:auto;min-height:460px;align-items:start;padding-block:32px 88px
+ }
+ html[data-shop] body.landing:has(.analytics-banner) .filmline{bottom:18px;right:var(--inset)}
+ html[data-shop] body.landing .reel .opening .intro-title{font-size:clamp(29px,5vw,58px)}
+ html[data-shop] body.at-covered .at-cover,html[data-shop] body.at-tool .at-workbench{padding-top:36px!important}
+}
+@media(max-height:540px) and (max-width:530px){
+ html[data-shop] body{--notice-height:194px}
+ html[data-shop] body #root .analytics-banner{grid-template-columns:1fr;align-content:center}
+ html[data-shop] body #root .analytics-banner>.analytics-choices{padding:0 0 8px;grid-template-columns:1fr 1fr}
+}

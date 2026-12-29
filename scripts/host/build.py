@@ -68,6 +68,14 @@ def policy(s):
 def adapt(s):
     s=policy(s)
     for old,new in [
+        # A second submit in the same event loop precedes the React state update.
+        # Guard the complete attribution + POST path, and allow retry after errors.
+        ('function es({base:e,initial:t}){',
+         'function es({base:e,initial:t}){const sendingPartner=(0,I.useRef)(false);'),
+        ('if(e.preventDefault(),g||typeof i!=`object`)return;let t=e.currentTarget,r=new FormData(t);_(!0)',
+         'if(e.preventDefault(),g||sendingPartner.current||typeof i!=`object`)return;let t=e.currentTarget,r=new FormData(t);sendingPartner.current=true;_(!0)'),
+        ('}catch(e){p(Ae(e))}finally{_(!1)}',
+         '}catch(e){p(Ae(e))}finally{sendingPartner.current=false;_(!1)}'),
         ('function fr({endpoint:e,terms:t,fields:n,attempt:r,loading:i=!1}){',
          'function fr({endpoint:e,terms:t,fields:n,attempt:r,loading:i=!1}){const {consent:adConsent}=wr();'),
         ('()=>{t!=null&&t.marketingAttribution&&_n().then(e=>{y.current=e})},[t==null?void 0:t.marketingAttribution]',
