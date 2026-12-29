@@ -80,6 +80,69 @@ function showReviews(host){
  })
  host.after(list)
 }
+function moveProjects(section,dlg){
+ const track=$('.finished',section),cards=all('button',track)
+ const controls=document.createElement('div')
+ controls.className='project-controls'
+ controls.innerHTML='<button aria-label="Предыдущий интерьер">←</button><button></button><button aria-label="Следующий интерьер">→</button>'
+ track.before(controls)
+ const [prev,toggle,next]=all('button',controls)
+ let paused=motion.matches,hover=false,active=false,frame=0,last=0,pos=0,step=0
+ function measure(){
+  step=cards[1].offsetLeft-cards[0].offsetLeft
+  pos=track.scrollLeft
+ }
+ for(const btn of cards.slice(0,4)){
+  const copy=btn.cloneNode(true)
+  copy.tabIndex=-1
+  copy.setAttribute('aria-hidden','true')
+  copy.onclick=btn.onclick
+  track.append(copy)
+ }
+ new ResizeObserver(measure).observe(track)
+ function tick(time){
+  if(last&&step){
+   pos+=Math.min(time-last,60)*.032
+   pos%=step*cards.length
+   track.scrollLeft=pos
+  }
+  last=time
+  frame=requestAnimationFrame(tick)
+ }
+ function sync(){
+  cancelAnimationFrame(frame)
+  last=0
+  toggle.textContent=paused?'Автопрокрутка':'Пауза'
+  toggle.setAttribute('aria-label',paused?'Включить автопрокрутку':'Приостановить автопрокрутку')
+  if(active&&!paused&&!hover&&!document.hidden&&!track.matches(':focus-within')&&!dlg.open){
+   pos=track.scrollLeft
+   frame=requestAnimationFrame(tick)
+  }
+ }
+ function manual(){paused=true;sync()}
+ function shift(dir){
+  manual()
+  const cycle=step*cards.length
+  if(!cycle)return
+  let from=track.scrollLeft%cycle
+  if(dir<0&&from<step*.5)from+=cycle
+  track.scrollLeft=from
+  track.scrollTo({left:step*(Math.round(from/step)+dir),behavior:motion.matches?'instant':'smooth'})
+ }
+ prev.onclick=()=>shift(-1)
+ next.onclick=()=>shift(1)
+ toggle.onclick=()=>{paused=!paused;sync()}
+ track.addEventListener('pointerenter',e=>{hover=e.pointerType==='mouse';sync()})
+ track.addEventListener('pointerleave',()=>{hover=false;sync()})
+ track.addEventListener('touchstart',manual,{passive:true})
+ track.addEventListener('focusin',sync)
+ track.addEventListener('focusout',()=>requestAnimationFrame(sync))
+ motion.addEventListener('change',manual)
+ document.addEventListener('visibilitychange',sync)
+ new IntersectionObserver(([entry])=>{active=entry.isIntersecting;sync()}).observe(track)
+ sync()
+ return sync
+}
 function mount(){
  const root=$('#root'),base=root?.dataset.assetBase||'./',page=root?.dataset.path||'/',home=!root
  const local=s=>base+s
@@ -156,7 +219,7 @@ function mount(){
  const section=home?$('#projects'):document.createElement('section')
  if(!home){section.className='wrap';$('#page-content').prepend(section)}
  const works=window.installations
- const scenes=[[0,'Дерево и свет','derevo'],[2,'ТВ-зона','bambuk-pod-kamen'],[5,'Панели и рейки','reyki']]
+ const scenes=[[0,'Дерево и свет','derevo'],[2,'ТВ-зона','bambuk-pod-kamen'],[5,'Панели и рейки','reyki'],[3,'Вертикальный свет','derevo'],[16,'Камень и дерево','bambuk-pod-kamen'],[6,'Светлый пол и дерево','derevo']]
  section.innerHTML='<div class="pair"><h2>Панели в готовых интерьерах</h2>'+link(home?'Все проекты ↗':'Монтаж в деталях ↗',home?'proekty/':'#works')+'</div><div class="finished">'+scenes.map(([i,name])=>'<button><img loading="lazy" alt="'+works[i].name+'" src="'+local(works[i].src)+'"><b>'+name+' ↗</b></button>').join('')+'</div>'
  const dlg=document.createElement('dialog');dlg.className='big-work';document.body.append(dlg)
  dlg.innerHTML='<button aria-label="Закрыть">×</button><img><h3></h3><div class="choices"><button>Предыдущий</button><button>Следующий</button><a>Похожие материалы</a><a class="action">Хочу похожий интерьер</a></div>'
@@ -168,8 +231,11 @@ function mount(){
   $('a',dlg).href=local('catalog/'+slug+'/')
   $('.action',dlg).href=tg+'?text='+encodeURIComponent('Хочу похожий интерьер. '+name+' '+new URL(local(src),location.href))
   if(!dlg.open)dlg.showModal()
+  syncProjects()
  }
  all('.finished button',section).forEach((btn,i)=>btn.onclick=()=>show(i))
+ const syncProjects=moveProjects(section,dlg)
+ dlg.addEventListener('close',syncProjects)
  all('button',dlg).forEach((btn,i)=>btn.onclick=()=>i?show(idx+(i===1?-1:1)):dlg.close())
  dlg.onkeydown=e=>{if(e.key==='ArrowRight')show(idx+1);if(e.key==='ArrowLeft')show(idx-1)}
  }

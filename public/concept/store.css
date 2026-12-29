@@ -279,11 +279,11 @@ html body #root .gocek-modal .gocek-box .gocek-gradient{background:linear-gradie
 .sample-rail .samples img{display:block}
 @media(prefers-reduced-motion:no-preference){.sample-rail .samples{scroll-behavior:smooth}}
 /* Compact covers and navigation */
-.mast{transition:background .35s,color .3s,top .4s,left .4s,right .4s,border-radius .4s,box-shadow .4s;box-sizing:border-box}
+.mast{transition:padding .4s,background .35s,color .3s,top .4s,left .4s,right .4s,border-radius .4s,box-shadow .4s;box-sizing:border-box}
 .mast.floating{top:12px;left:2vw;right:2vw;padding-inline:3vw;border-radius:48px;background:#fcfaf6f7;box-shadow:0 6px 26px #24170618;border:1px solid #6b432425}
 .mast.floating :is(#shelf,#menu29){border-radius:20px;top:calc(100% + 6px)}
 body:has(#catalog.catalog-page-hero),body.home29,body.at-covered:not(.home29),body.at-tool:not(.home29){padding-top:0!important}
-body:is(.home29,.at-covered,.at-tool,:has(#catalog.catalog-page-hero)) .mast:not(.floating){background:rgba(6,5,4,.86);color:#fffaf2;border-color:#ffffff20}
+body:is(.home29,.at-covered,.at-tool,:has(#catalog.catalog-page-hero)) .mast:not(.floating){background:transparent;color:#fffaf2;border-color:transparent;text-shadow:0 1px 5px #150b0699}
 body:is(.home29,.at-covered,.at-tool,:has(#catalog.catalog-page-hero)) .mast:not(.floating) .wordmark svg{stroke:currentColor}
 .mast :is(#shelf,#menu29){color:var(--char)}
 .mast:not(.floating){border-color:transparent}
@@ -330,13 +330,14 @@ html body #root #catalog .motion-toggle{z-index:4}
  html[data-theme] body #root #catalog.catalog-page-hero .catalog-page-content :is(h1,.editorial-line){font-size:clamp(20px,5.6vw,32px)!important}
 }
 /* Contact shortcuts and company details */
-body .mast:not(.floating){background:#090807ed;color:#fffaf2}
+body .mast:not(.floating){background:transparent;border-color:transparent}
 .mast:not(.floating) .wordmark svg{stroke:currentColor}
 .reach29{display:flex;align-items:center;gap:0}
 .mast .reach29 a,.mast #menu29 .reach29 a,.end29 .reach29 a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;width:42px;margin:0;padding:0;color:inherit}
 .reach29 svg{width:18px;height:18px;stroke:none;fill:none}
 .reach29 a:first-child svg{stroke:currentColor;stroke-width:1.75}
-.mast:not(.floating) .operations .reach29,.end29 .reach29{color:#e7c499}
+.mast:not(.floating) .operations .reach29{color:inherit}
+.end29 .reach29{color:#e7c499}
 .reach29 a:hover{transform:translateY(-2px)}
 .mast #menu29 .reach29{border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:8px;gap:12px}
 .end29{position:relative;overflow:hidden;padding:clamp(54px,5vw,100px) var(--inset) calc(32px + env(safe-area-inset-bottom));background:#080808;color:#bebbb7;font:450 15px/1.65 Manrope,sans-serif}
@@ -395,3 +396,27 @@ html body #root form .reach29 a{display:grid;place-items:center;width:44px;heigh
 body .preview-notice{display:flex;align-items:center;gap:18px;position:fixed;inset:auto auto max(16px,env(safe-area-inset-bottom)) 16px;width:min(454px,100% - 32px);box-sizing:border-box;z-index:1100;padding:16px 18px;font:500 14px/1.5 Manrope,sans-serif;background:#27221fee;color:#fff;box-shadow:0 6px 30px #24181022;border-radius:12px;backdrop-filter:blur(16px)}
 body .preview-notice button{flex:none;padding:0 20px;min-height:44px;background:#faf6ef;color:#30251e;border:0;border-radius:5px;font:600 15px Manrope,sans-serif;cursor:pointer}
 @media(max-width:600px){body .preview-notice{font-size:13px;gap:10px;padding:12px;bottom:max(12px,env(safe-area-inset-bottom))}}
+/* The showroom and completed installations */
+.wrap.joinery{grid-template-columns: minmax(0, .85fr) minmax(0,1.15fr);gap:5vw}
+.wrap.joinery>div{grid-column:auto}
+.wrap.joinery img{height:clamp(320px,32vw,580px)}
+.visit-map{grid-column:1/-1;background:#e6e5e2;position:relative;overflow:hidden;margin-top:calc(clamp(8px,1vw,20px) - clamp(28px,3vw,56px))}
+.visit-map iframe{width:100%;height:clamp(330px,28vw,520px);border:0;display:block;filter:grayscale(1);transition:filter .6s}
+.visit-map:focus-within iframe{filter:none}
+.wrap:has(>.finished){position:relative}
+.wrap .finished{display:flex;gap:clamp(12px,1.5vw,32px);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:auto}
+.wrap .finished::-webkit-scrollbar{display:none}
+.wrap .finished button{flex:0 0 31%;min-width:0;outline-offset:-3px}
+.wrap .finished img{height:clamp(300px,33vw,650px)}
+.wrap .project-controls{display:flex;align-items:center;gap:14px;margin:0 0 18px}
+.wrap .project-controls button{font-size:24px;border:1px solid #392e272e;min-width:44px;height:44px;border-radius:50%;line-height:1}
+.wrap .project-controls button:nth-child(2){font-size:14px;border:0;border-radius:0}
+.wrap .project-controls button:hover{color:#92572e;border-color:currentColor}
+@media(max-width:900px){.wrap .finished button{flex-basis:45%}}
+@media(max-width:700px){
+ .wrap.joinery{grid-template-columns:1fr}
+ .wrap.joinery img{height:86vw}
+ .wrap .finished button{flex-basis:80%}
+ .wrap .finished img{height:95vw}
+}
+@media(prefers-reduced-motion:reduce){.mast,.visit-map iframe{transition:none}}
