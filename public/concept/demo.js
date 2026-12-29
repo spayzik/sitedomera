@@ -111,7 +111,7 @@ const main=root.querySelector('main')
 const page=route.split('/')[1]
 const covers={
   showroom:['showroom/consultation.jpg','Шоурум в Москве','Алтуфьевское шоссе, 37, стр. 1','Спланировать визит'],
-  proekty:['montazh/media/photo-24.webp','Проекты','Монтаж ДЕКОРАЙ','Смотреть проекты'],
+  proekty:['montazh/media/photo-37.webp','Проекты','Монтаж ДЕКОРАЙ','Смотреть проекты'],
   partners:['catalog/rooms/studio-office.webp','Партнёрам','Дизайнерам, дилерам и строительным компаниям','Выбрать формат'],
   opt:['showroom/warehouse-delivery.webp','Панели оптом','Индивидуальные условия для вашего объекта','Узнать условия'],
   dizayneram:['catalog/rooms/studio-oak.webp','Дизайнерам','Образцы и материалы для комплектации интерьера','О сотрудничестве'],
@@ -128,6 +128,7 @@ if(cover){
   const banner=el('section','at-cover')
   const copy=el('div','at-copy')
   const [src,title,subtitle,cta]=cover
+  if(page==='proekty')banner.classList.add('built-cover')
   const jump=el('a','at-jump',cta+'  ↓')
   jump.href='#page-content'
   copy.append(el('span',null,subtitle),el('h1',null,title),jump)
@@ -159,6 +160,7 @@ function lookbook(){
     btn.onclick=()=>{
       for(const item of tabs.children)item.setAttribute('aria-pressed',String(item===btn))
       shot.src=prefix+'catalog/rooms/'+src+'.webp'
+      shot.onload=()=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)shot.animate([{opacity:.55,scale:'1.035'},{opacity:1,scale:'1'}],{duration:750,easing:'cubic-bezier(.22,.7,.25,1)'})}
       shot.alt=name+' · интерьерная визуализация'
       link.href=prefix+'catalog/'+slug+'/'
       link.textContent='Похожие фактуры · '+label+' ↗'
@@ -271,7 +273,7 @@ compare.onclick=()=>showComparison()
 panel.onclick=e=>{if(e.target===panel)panel.close()}
 paintSelection()
 function layout(){
- if(page==='proekty'){const ideas=lookbook();ideas.prepend(el('h2',null,'Идеи интерьера · визуализации'));main.prepend(ideas)}
+ if(page==='proekty'){const ideas=lookbook();ideas.prepend(el('h2',null,'Визуализации интерьеров'));main.prepend(ideas)}
  if(page==='primerka'||page==='kalkulyator'){
   const fitting=page==='primerka'
   const block=el('div','at-workbench')

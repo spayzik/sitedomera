@@ -59,6 +59,27 @@ window.observeFilm=(movie,button)=>{
  movie.onerror=()=>{movie.classList.remove('running');button.hidden=true}
  document.addEventListener('visibilitychange',sync);motion.addEventListener('change',sync)
 }
+
+function showReviews(host){
+ const quotes=[["2026-11-17","Прекрасный материал. Отличная компания, образцы можно посмотреть в полный размер."],["2026-11-11","Панели отличного качества, смотрятся очень красиво. Покупкой довольны!"],["2026-07-29","Все отлично, панели супер, в магазине помогли определиться с выбором."],["2026-11-11","Ребята всегда на связи и готовы помочь"]]
+ const list=document.createElement('section')
+ list.className='review29'
+ list.setAttribute('aria-label','Отзывы покупателей на Авито')
+ list.innerHTML='<div class="voices"><span>Авито</span><div><button aria-label="Предыдущий отзыв">←</button><button aria-label="Следующий отзыв">→</button></div></div><div class="quotes" tabindex="0"></div>'
+ const track=list.lastElementChild
+ for(const [date,quote] of quotes){
+  const card=document.createElement('figure')
+  card.innerHTML='<figcaption><span aria-label="5 из 5">★★★★★</span><time datetime="'+date+'">'+new Date(date).toLocaleDateString('ru-RU',{year:'numeric',month:'long',day:'numeric'})+'</time></figcaption><blockquote></blockquote>'
+  card.lastElementChild.textContent='«'+quote+'»'
+  track.append(card)
+ }
+ list.querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>{
+  const delta=track.children[1].offsetLeft-track.children[0].offsetLeft
+  const max=track.scrollWidth-track.clientWidth
+  track.scrollLeft=i?(track.scrollLeft>=max-2?0:track.scrollLeft+delta):(track.scrollLeft<2?max:track.scrollLeft-delta)
+ })
+ host.after(list)
+}
 function mount(){
  const root=$('#root'),base=root?.dataset.assetBase||'./',page=root?.dataset.path||'/',home=!root
  const local=s=>base+s
@@ -155,6 +176,10 @@ function mount(){
   if(url.pathname!==location.pathname)for(const [k,v] of Object.entries(read('campaign',{})))if(!url.searchParams.has(k))url.searchParams.set(k,v)
   if(a.href!==url.href)a.href=url
  },true)
+ if(home||page==='/otzyvy/'){
+  const host=home?$('#reviews'):$('.reviews-head')
+  if(host)showReviews(host)
+ }
  if(home)icons(document.body);else [header,foot,...all('.at-cover,.at-workbench,.at-look,.wrap')].forEach(icons)
 }
 function wall(){
