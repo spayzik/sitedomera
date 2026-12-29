@@ -89,6 +89,8 @@ function mount(){
  const main=[['Проекты','proekty/'],['Примерка','primerka/'],['Шоурум','showroom/'],['Партнёрам','partners/']]
  const more=[['Монтаж и замер','montazh/'],['Доставка и оплата','dostavka/'],['Образцы','obraztsy/'],['Статьи','news/'],['О компании','o-kompanii/'],['Отзывы','otzyvy/'],['Контакты','kontakty/'],['Сотрудничество','partners/']]
  const contacts=[['+7 977 476-08-88',phone],['Telegram',tg],['WhatsApp','https://wa.me/79774760888']]
+ const socialIcons=["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-phone\" aria-hidden=\"true\"><path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\"></path></svg>","<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z\" fill=\"currentColor\"></path></svg>","<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z\" fill=\"currentColor\"></path></svg>"]
+ const socials='<div class="reach29">'+contacts.map(([label,href],i)=>'<a aria-label="'+label+'" title="'+label+'" href="'+href+'">'+socialIcons[i]+'</a>').join('')+'</div>'
  const links=a=>a.map(x=>link(...x)).join('')
  const sample=slug=>local(items.find(p=>p.category===slug&&p.src).src)
  const header=document.createElement('div')
@@ -96,11 +98,11 @@ function mount(){
  header.innerHTML=`<a href="${base}" class="wordmark"><svg width="26" height="31" viewBox="0 0 43 48" aria-hidden="true"><path d="M2 46V14L15 5v41M8 46V9l22 16v21M21 46V2l20 16v28M21 12l14 11v23"/></svg>ДЕКОРАЙ</a>
  <button class="choose" aria-expanded="false" aria-controls="shelf">Каталог</button>
  <nav>${links(main)}</nav><div class="operations">${link(...contacts[0])}${link('Рассчитать проект','kalkulyator/')}
- <button class="balance" aria-label="Сравнить материалы"><svg viewBox="0 0 24 24"><path d="M5 19V9m7 10V3m7 16V6"/></svg></button>
+ ${socials}<button class="balance" aria-label="Сравнить материалы"><svg viewBox="0 0 24 24"><path d="M5 19V9m7 10V3m7 16V6"/></svg></button>
  <button class="bag" aria-label="Открыть подборку"><svg viewBox="0 0 24 24"><path d="M4 7h16l1 14H3zM8 9V5a4 4 0 0 1 8 0v4"/></svg><sup></sup></button>
  <button class="more" aria-label="Меню" aria-controls="menu29" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M1 8h22M1 16h22"/></svg></button></div>
- <div id="shelf" hidden>${link('Все материалы ↗','catalog/')}${categories.map(([s,n])=>link('<img loading="lazy" alt="" src="'+sample(s)+'">'+n,'catalog/'+s+'/')).join('')}</div>
- <div id="menu29" hidden>${links([...main,...more,['Дизайнерам','dizayneram/'],['Оптом','opt/'],['Рассчитать проект','kalkulyator/'],...contacts])}<button class="compare-more">Сравнение</button></div>`
+ <div id="shelf" data-lenis-prevent hidden>${link('Все материалы ↗','catalog/')}${categories.map(([s,n])=>link('<img loading="lazy" alt="" src="'+sample(s)+'">'+n,'catalog/'+s+'/')).join('')}</div>
+ <div id="menu29" data-lenis-prevent hidden>${socials}${links([...main,...more,['Дизайнерам','dizayneram/'],['Оптом','opt/'],['Рассчитать проект','kalkulyator/'],...contacts])}<button class="compare-more">Сравнение</button></div>`
  const pin=()=>header.classList.toggle('floating',window.scrollY>32)
  pin()
  window.addEventListener('scroll',pin,{passive:true})
@@ -128,7 +130,27 @@ function mount(){
  if(['#bag','#compare'].includes(location.hash)&&!home)open(location.hash.slice(1))
  const foot=document.createElement('footer')
  foot.className='end29'
- foot.innerHTML='<div>'+[['Каталог',[['Все материалы','catalog/'],...categories.slice(0,5).map(([s,n])=>[n,'catalog/'+s+'/'])]],['Покупателям',[...more.slice(0,3),['Расчёт','kalkulyator/'],main[1]]],['Компания',[...more.slice(3,7),main[0]]],['Партнёрам',[more[7],['Дизайнерам','dizayneram/'],['Оптовикам','opt/']]],['Контакты',[...contacts,['Москва, Алтуфьевское шоссе, 37, стр. 1 ↗',route]]]].map(([n,arr],i)=>'<details '+(innerWidth>760||i===4?'open':'')+'><summary>'+n+'</summary>'+links(arr)+(i===4?'<span>Пн–Пт 11–20 · Сб 11–17<br>Вс — выходной</span>':'')+'</details>').join('')+'</div><div><b>ДЕКОРАЙ</b>'+link('Политика конфиденциальности','privacy/')+link('Условия приобретения','usloviya-priobreteniya/')+'</div>'
+ const logo=$('.wordmark svg',header).outerHTML
+ const cookie=home?link('Настройки cookie','privacy/#cookie-settings'):'<button type="button" class="manage29" aria-haspopup="dialog">Настройки cookie</button>'
+ foot.innerHTML=`<div class="directory29">
+  <div class="about29"><a class="seal29" href="${base}" aria-label="ДЕКОРАЙ — на главную">${logo}</a>
+  <p>Архитектурные стеновые панели из бамбукового композита. Премиальные фактуры для современных интерьеров.</p>
+  ${link(...contacts[0])}${socials}
+  ${link('Канал в Telegram','https://t.me/domerarf')}</div>
+  <nav aria-label="Навигация в подвале"><strong>Навигация</strong>${links([['Каталог','catalog/'],main[0],['Монтаж','montazh/'],main[1],['Калькулятор','kalkulyator/'],more[3],more[5],main[3]])}</nav>
+  <div class="address29"><strong>Шоурум</strong>${link('Москва, Алтуфьевское ш., 37с1',route)}
+  <p>Пн–пт 11:00–20:00, сб 11:00–17:00<br>Вс — выходной</p>
+  ${links([['Спланировать визит','showroom/'],more[2],more[1],more[4],more[6],['Дизайнерам','dizayneram/'],['Оптовикам','opt/']])}</div>
+ </div>
+ <div class="signature29" aria-hidden="true"><span>ДЕКОРАЙ</span></div>
+ <div class="legal29"><p>© ${new Date().getFullYear()} ДЕКОРАЙ. Все права защищены.</p>
+ <p>ООО «ДОМЭРА» · ИНН 0800039423 · КПП 080001001 · ОГРН 1260800003265</p>
+ <nav aria-label="Правовая информация">${link('Политика конфиденциальности','privacy/')}${cookie}${link('Условия приобретения','usloviya-priobreteniya/')}</nav></div>`
+ if(!home){
+  const settings=()=>$('.cookie-settings-link',root)?.click()
+  $('.manage29',foot).onclick=settings
+  if(location.hash==='#cookie-settings')settings()
+ }
  document.body.append(foot)
  if(home||page==='/proekty/'){
  const section=home?$('#projects'):document.createElement('section')

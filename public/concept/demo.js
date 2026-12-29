@@ -18,6 +18,8 @@ function update() {
     a.href=live
     a.textContent='Демоверсия · Для отправки перейдите на сайт ДЕКОРАЙ ↗'
     form.prepend(a)
+    const shortcuts=document.querySelector('.mast .reach29')
+    if(shortcuts)a.after(shortcuts.cloneNode(true))
     for (const field of form.querySelectorAll('input,textarea,button[type=submit]')) field.disabled=true
   }
   for(const item of document.querySelectorAll('.journal-card,.product-sections>section,.site-lead-panel,.partner-grid article,.showroom-gallery-grid>a,.commerce-card-body')){
