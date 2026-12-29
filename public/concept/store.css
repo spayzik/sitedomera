@@ -209,17 +209,12 @@ html body #root .product-page .page-crumbs span{white-space:normal;overflow-wrap
 html body #root .product-page .page-crumbs{display:flex;flex-wrap:wrap}
 }
 /* Layout of editorial spreads and tools */
-html body #root #catalog.catalog-page-hero-index .catalog-page-content{padding-inline:var(--inset,5vw) 2vw!important;margin-block:auto!important;height:100%;align-self:center!important;display:flex!important;flex-direction:column;justify-content:center;align-items:flex-start;max-width:100%!important}
 html body #root #catalog.catalog-page-hero-index .catalog-page-content h1{font-size:clamp(23px,2.4vw,48px)!important;margin:12px 0!important}
 html body #root .at-look{margin:clamp(42px,6vw,104px) 5vw!important;gap:clamp(24px,3vw,60px)}
 html body #root .at-look>h2{grid-column:1/-1;margin:0;text-wrap:balance;font-size:clamp(28px,3vw,54px)}
 html body #root .at-scene{height:clamp(380px,40vw,760px);min-height:0;width:100%}
 html body #root .at-tabs button{width:100%}
 @media(min-width:901px){
-html body.at-covered .at-cover.built-cover{background:#30271f;overflow:hidden}
-html body.at-covered .at-cover.built-cover>img{width:57%;left:auto;right:0;object-position:center 55%}
-html body.at-covered .at-cover.built-cover:before{display:none}
-html body.at-covered .at-cover.built-cover .at-copy{max-width:39vw;margin-right:auto}
 html body #root #page-content .page-copy:has(>section:nth-of-type(3):last-of-type){display:grid;width:100%;max-width:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:3vw}
 }
 html body #root #page-content :is(.page-copy,.partner-page,.fitting,.calc-project-groups) h2{font-size:clamp(25px,2.1vw,38px)!important;letter-spacing:-.035em;line-height:1.16;text-wrap:balance;margin:0 0 22px}
@@ -247,7 +242,6 @@ html body #root .gocek-box .product-estimate{background:#241c17e8!important}
 html body #root .gocek-modal .gocek-box{max-height:calc(100dvh - 60px)!important;overflow-y:auto}
 }
 @media(max-width:700px){
-html body #root #catalog.catalog-page-hero-index .catalog-page-content{padding-inline:16px 6px!important}
 html body #root #catalog.catalog-page-hero-index .catalog-page-content h1{font-size:clamp(16px,4.35vw,27px)!important}
 html body #root .at-look{display:flex;flex-direction:column;align-items:stretch}
 html body #root .at-scene{height:105vw}
@@ -301,10 +295,10 @@ body:is(.home29,.at-covered,.at-tool,:has(#catalog.catalog-page-hero)) .mast:not
 .mast :is(#shelf,#menu29){color:var(--char)}
 .mast:not(.floating){border-color:transparent}
 .home29 .reel{height:clamp(590px,94svh,1100px);padding-top:var(--bar)}
-body.at-covered .at-cover,body.at-tool .at-workbench{box-sizing:border-box;position:relative;isolation:isolate;display:grid;align-items:end;justify-items:start;grid-template-columns:1fr;min-height:clamp(330px,44svh,480px)!important;padding:calc(var(--bar) + 32px) var(--inset) clamp(32px,3vw,58px)!important;background:#30251e;color:white;overflow:hidden}
+body.at-covered .at-cover,body.at-tool .at-workbench{box-sizing:border-box;position:relative;isolation:isolate;display:grid;place-items:center!important;grid-template-columns:1fr;min-height:clamp(330px,44svh,480px)!important;padding:calc(var(--bar) + 28px) var(--inset) 28px!important;background:#30251e;color:white;overflow:hidden}
 body.at-tool .at-workbench>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-body.at-tool .at-workbench:before,body.at-covered .at-cover:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#1d120aca,transparent 90%),linear-gradient(#1b100952,transparent 55%,#180f0944);z-index:-1}
-body.at-tool .at-workbench>div,body.at-covered .at-cover .at-copy{padding:0;align-self:end;display:grid;justify-items:start;gap:14px;max-width:100%}
+body.at-tool .at-workbench:before,html body.at-covered .at-cover:before{content:'';position:absolute;inset:0;background:var(--cover-shade)!important;z-index:-1}
+body.at-tool .at-workbench>div,body.at-covered .at-cover .at-copy{padding:0;align-self:center;display:grid;justify-items:center!important;text-align:center!important;gap:14px;max-width:100%}
 body.at-tool .at-workbench h1,body.at-covered .at-cover .at-copy h1{font:300 clamp(32px,3.4vw,64px)/1.12 var(--display)!important;letter-spacing:-.04em;margin:0!important;color:white!important}
 body.at-covered .at-cover .at-copy span{font-size:clamp(16px,1.08vw,20px)}
 body.at-tool .at-workbench a,body.at-tool .at-workbench span{color:white!important;margin:0!important}
@@ -326,4 +320,19 @@ html body #root #catalog.catalog-page-hero .catalog-page-content{padding-top:cal
 @media(max-width:700px){
  html body #root #catalog.catalog-page-hero{height:calc(222px + var(--bar))!important}
  html body #root #catalog.catalog-page-hero .catalog-page-content{padding-top:calc(var(--bar) + 14px)!important}
+}
+/* Full-bleed chapter covers */
+:root{--cover-shade:radial-gradient(ellipse at 50% 56%,#180e08a6,transparent 82%),linear-gradient(#170f0a57,#170f0a42)}
+html body.at-covered .at-cover .at-copy :is(h1,span),html body.at-tool .at-workbench>div{text-align:center!important;text-wrap:balance;text-shadow:0 2px 15px #160c0840}
+html body.at-tool .at-workbench>div{justify-items:center}
+html body #root #catalog.catalog-page-hero{display:grid!important;grid-template-columns:100%!important;place-items:center;isolation:isolate}
+html body #root #catalog.catalog-page-hero :is(.catalog-motion,.catalog-page-hero-bg){position:absolute!important;inset:0!important;width:100%!important;grid-column:auto!important;grid-row:auto!important;object-fit:cover}
+html body #root #catalog.catalog-page-hero .catalog-page-content{display:flex!important;flex-direction:column;align-items:center!important;justify-content:center!important;z-index:2!important;margin:0 auto!important;width:100%!important;height:100%;padding:calc(var(--bar) + 12px) 5vw 12px!important;text-align:center!important}
+html[data-theme] body #root #catalog.catalog-page-hero .catalog-page-content :is(h1,.editorial-line,p){text-align:center!important;color:white!important;text-shadow:0 2px 14px #1e110850}
+html[data-theme] body #root #catalog.catalog-page-hero .catalog-page-content h1{max-width:24ch!important;text-wrap:balance;margin:12px auto!important}
+html body #root #catalog .catalog-page-content p{margin:0!important;opacity:1}
+html body #root #catalog .motion-toggle{z-index:4}
+@media(max-width:700px){
+ html body #root #catalog.catalog-page-hero .catalog-page-content{padding-bottom:42px!important}
+ html[data-theme] body #root #catalog.catalog-page-hero .catalog-page-content :is(h1,.editorial-line){font-size:clamp(20px,5.6vw,32px)!important}
 }

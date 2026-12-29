@@ -46,9 +46,9 @@ html body #root .catalog-page-grid .stock-availability{font:450 14px Manrope;lin
 html body #root :is(.at-collections,.catalog-page-metrics){display:none}
 html[data-theme] body #root .catalog-page-hero.catalog-page-hero-index{display:block;background:#302822;padding:110px 4vw 44px;min-height:0;text-align:left}
 html body #root .catalog-page-hero-index:before{display:none}
-html body #root .catalog-page-hero-index :is(.catalog-motion,.catalog-page-hero-bg){left:48%!important;width:52%!important;top:0!important;height:100%!important}
+html body #root .catalog-page-hero-index :is(.catalog-motion,.catalog-page-hero-bg){inset:0!important;width:100%!important;height:100%!important}
 html body #root .catalog-page-hero-index .catalog-page-veil{display:none}
-html[data-theme] body #root .catalog-page-hero.catalog-page-hero-index .catalog-page-content{margin:0!important;padding:0!important;width:46%!important;align-items:flex-start!important;text-align:left!important}
+html[data-theme] body #root .catalog-page-hero.catalog-page-hero-index .catalog-page-content{margin:0!important;padding:0!important;width:100%!important;align-items:center!important;text-align:center!important}
 html[data-theme] body #root .catalog-page-hero.catalog-page-hero-index :is(h1,.editorial-line){font-size:clamp(28px,3vw,72px)!important;text-align:left!important;line-height:1.13!important;max-width:none!important}
 html body #root .catalog-page-hero-index h1{margin:14px 0}
 html body #root .catalog-page-hero-index .catalog-page-cta{display:flex;flex-wrap:wrap;gap:12px 23px;margin-top:16px;max-width:none}
@@ -77,13 +77,13 @@ html body #root #products .materials-toggle[aria-expanded=false]+#materials-list
 html body #root #products #materials-list{position:static;max-height:none;margin-bottom:16px}
 html[data-theme] body #root .catalog-page-hero.catalog-page-hero-index{padding:95px 5vw calc(41vw + 26px)}
 html[data-theme] body #root .catalog-page-hero.catalog-page-hero-index .catalog-page-content{width:100%!important}
-html body #root .catalog-page-hero-index :is(.catalog-motion,.catalog-page-hero-bg){inset:auto 0 0!important;width:100%!important;height:41vw!important}
+html body #root .catalog-page-hero-index :is(.catalog-motion,.catalog-page-hero-bg){inset:0!important;width:100%!important;height:100%!important}
 }
 @media(max-width:620px){html body #root #products .catalog-page-grid{grid-template-columns:1fr}}
 
 html[data-theme] body #root #catalog.catalog-page-hero-index{background:#302821!important;justify-items:start!important;place-content:start!important}
 html[data-theme] body #root #catalog.catalog-page-hero-index .catalog-page-content{justify-self:start!important;transform:none!important;position:relative!important;inset:auto!important;margin-right:auto!important}
-html body #root #catalog.catalog-page-hero-index:after{content:'';position:absolute;inset:0 0 auto;height:110px;background:linear-gradient(#1b120d99,transparent);z-index:-1;pointer-events:none}
+html body #root #catalog.catalog-page-hero-index:after{content:'';position:absolute;inset:0;height:100%;background:var(--cover-shade)!important;display:block!important;opacity:1!important;z-index:1;pointer-events:none}
 html body #root #products .catalog-filter-panel{background:none!important;padding:0!important}
 html body #root #products .catalog-page-grid .commerce-card-sample{aspect-ratio:1/1}
 
@@ -422,7 +422,7 @@ html body .cinema-frame .tour-skip {
 }
 @media (max-width: 760px) {
   html body #root[data-path="/privacy/"] h1 {font-size: min(7.5vw, 42px) !important; line-height: 1.18}
-  html[data-theme] body #root #catalog.catalog-page-hero-index .catalog-page-content h1 {text-align: left !important; text-wrap: balance; letter-spacing: -.042em !important}
+  html[data-theme] body #root #catalog.catalog-page-hero-index .catalog-page-content h1 {text-align: center !important; text-wrap: balance; letter-spacing: -.042em !important}
   html body #root .catalog-page-hero-index .catalog-page-cta {gap: 4px; margin-top: 12px}
   html body #root .product-estimate-result {align-items: stretch; flex-direction: column}
   html body #root .product-estimate-result a {justify-content: center}
