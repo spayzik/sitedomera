@@ -1,0 +1,48 @@
+html[data-shop] body.landing{padding-top:0!important;background:var(--paper)}
+html[data-shop] body.landing .mast:not(.floating){background:transparent;color:#fffaf2;border-color:transparent;text-shadow:0 1px 5px #150b0699}
+html[data-shop] body:has(.mast) .site-header{display:none!important}
+html[data-shop] body .home29{font:500 16px/1.55 Manrope,sans-serif;background:var(--paper);color:var(--char)}
+html[data-shop] body .home29 .opening .intro-title{color:white;max-width:22ch}
+html[data-shop] body .home29 .opening>p:not(.intro-title){color:#fffaf2}
+html[data-shop] body .home29 .reel{margin:0}
+html[data-shop] body #root .analytics-banner{background:#fffcf8!important;color:#30251e!important;border:1px solid #d5c7b9;border-radius:8px;max-height:58dvh;overflow:auto;z-index:200}
+html[data-shop] body #root .analytics-banner :is(h2,p,a){color:#39281d!important;font-family:Manrope,sans-serif!important}
+html[data-shop] body #root .analytics-choices button{color:#30251e!important;background:#fffaf2!important;border:1px solid #76513a!important;min-height:44px}
+html[data-shop] body #root .analytics-choices button[aria-pressed=true]{color:white!important;background:#493123!important}
+html[data-shop] body #root .site-lead-panel :is(input,textarea,select){max-width:100%;min-width:0}
+html[data-shop] body #root :where(.cart-lead-consent,.cart-lead-form){overflow-wrap:anywhere}
+html[data-shop] body #root .map-preview-placeholder{padding:24px;display:grid;justify-items:center;gap:12px;background:#eee8df}
+html[data-shop] body.landing #root #top{min-height:0;height:auto;padding-block:4rem}
+html[data-shop] body.landing #root #top .hero-arch-content{min-height:0;padding:0 5vw}
+html[data-shop] body.landing #root #top .hero-arch-bottom{position:static}
+html[data-shop] body.landing #root #installation-works:not(:target){display:none}
+html[data-shop] body.landing #root #page-content{padding-top:0!important}
+html[data-shop] body:not(:has(.mast)) #root .footer{display:block!important}
+@media(max-width:700px){
+ html[data-shop] body #root .analytics-banner{inset:auto 10px 10px;width:auto;max-height:45dvh}
+ html[data-shop] body #root .analytics-banner .analytics-banner-title{display:none}
+ html[data-shop] body #root .analytics-banner .analytics-choices{display:flex}
+ html[data-shop] body #root .analytics-banner .analytics-choices>button{flex:1}
+}
+html[data-shop] body.landing #interiors .section-head-flex{flex-wrap:wrap;gap:14px}
+html[data-shop] body.landing #interiors-heading{font-size:clamp(28px,6.6vw,78px);overflow-wrap:anywhere}
+html[data-shop] body #root #catalog.catalog-page-hero .catalog-page-content{max-width:100%}
+@media(max-width:700px){
+ html[data-shop] body.landing .reel{min-height:680px;height:100svh}
+ html[data-shop][data-pending-consent] body.landing .reel{padding-bottom:clamp(205px,27svh,260px)}
+ html[data-shop][data-pending-consent] body.landing .filmline{bottom:clamp(170px,22svh,210px)}
+ html[data-shop] body.landing .reel .opening .intro-title{font-size:clamp(26px,8.35vw,58px)}
+ html[data-shop] body.landing .reel .opening p:not(.intro-title){font-size:15px}
+}
+@media(max-width:360px){
+ html[data-shop] body.landing .opening .choices{display:grid;grid-template-columns:1fr}
+ html[data-shop][data-pending-consent] body.landing .filmline{bottom:200px}
+ html[data-shop][data-pending-consent] body.landing .reel{padding-bottom:252px}
+}
+@media(min-width:1000px){
+ html[data-shop][data-pending-consent] body.landing .filmline{right:464px}
+}
+@media(min-width:701px) and (max-width:999px){
+ html[data-shop][data-pending-consent] body.landing .filmline{bottom:222px}
+ html[data-shop][data-pending-consent] body.landing .reel{min-height:790px;padding-bottom:244px}
+}
