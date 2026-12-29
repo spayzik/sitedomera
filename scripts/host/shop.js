@@ -38,3 +38,42 @@ try{
   })
  }
 }catch{}
+
+// Let voice-control users address a control by its visible caption.
+// Watch only changes to rendered controls, never the text entered into fields.
+window.addEventListener('store-ready',()=>{
+ const root=document.getElementById('root')
+ const controls='.cat-panel,.commerce-card-sample,.store-select-trigger'
+ const captions=new WeakMap()
+ function label(el){
+  if(el.matches('.cat-panel')){
+   el.removeAttribute('aria-label')
+   return
+  }
+  const current=el.getAttribute('aria-label')
+  if(!current)return
+  const last=captions.get(el)
+  const purpose=last?.label===current?last.purpose:current
+  const visible=el.innerText?.trim().replace(/\s+/g,' ')
+  if(!visible||purpose.includes(visible))return
+  const value=visible+' · '+purpose
+  if(current!==value){
+   captions.set(el,{purpose,label:value})
+   el.setAttribute('aria-label',value)
+  }
+ }
+ function scan(node){
+  if(node.nodeType!==1)return
+  if(node.matches(controls))label(node)
+  node.querySelectorAll(controls).forEach(label)
+ }
+ scan(root)
+ new MutationObserver(list=>{
+  for(const record of list){
+   const el=record.target.nodeType===1?record.target:record.target.parentElement
+   const control=el?.closest(controls)
+   if(control)label(control)
+   record.addedNodes.forEach(scan)
+  }
+ }).observe(root,{childList:true,subtree:true,characterData:true})
+},{once:true})

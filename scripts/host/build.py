@@ -120,7 +120,9 @@ write('assets/shop.js',(here/'shop.js').read_text())
 
 write('store.js',re.sub(r'function showReviews\(host\).*?(?=function moveProjects)', '',re.sub(
     r" if\(!document.documentElement.hasAttribute\('data-shop'\).*?\n \}",'',(out/'store.js').read_text(),flags=re.S),flags=re.S))
-write('store.js',once((out/'store.js').read_text(),
+write('store.js',once((out/'store.js').read_text()
+    .replace("Включить автопрокрутку","Автопрокрутка · включить")
+    .replace("Приостановить автопрокрутку","Пауза · приостановить автопрокрутку"),
     "document.documentElement.hasAttribute('data-shop')?'domera-cart-v1':'dekoray-preview-cart-v1'",
     "'domera-cart-v1'"))
 for sheet in ['store.css','interior.css']:

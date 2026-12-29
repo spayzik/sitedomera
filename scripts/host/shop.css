@@ -46,3 +46,5 @@ html[data-shop] body #root #catalog.catalog-page-hero .catalog-page-content{max-
  html[data-shop][data-pending-consent] body.landing .filmline{bottom:222px}
  html[data-shop][data-pending-consent] body.landing .reel{min-height:790px;padding-bottom:244px}
 }
+html[data-shop][data-theme=light] body #root :is(#top,#partner-application) .hero-eyebrow{color:#65422b!important;opacity:1!important}
+html[data-shop] body.at-tool .mast:not(.floating){background:#30251e!important;color:#fffaf2!important}
