@@ -101,6 +101,9 @@ function mount(){
  <button class="more" aria-label="Меню" aria-controls="menu29" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M1 8h22M1 16h22"/></svg></button></div>
  <div id="shelf" hidden>${link('Все материалы ↗','catalog/')}${categories.map(([s,n])=>link('<img loading="lazy" alt="" src="'+sample(s)+'">'+n,'catalog/'+s+'/')).join('')}</div>
  <div id="menu29" hidden>${links([...main,...more,['Дизайнерам','dizayneram/'],['Оптом','opt/'],['Рассчитать проект','kalkulyator/'],...contacts])}<button class="compare-more">Сравнение</button></div>`
+ const pin=()=>header.classList.toggle('floating',window.scrollY>32)
+ pin()
+ window.addEventListener('scroll',pin,{passive:true})
  document.body.prepend(header)
  let opened
  function close(focus){if(!opened)return;$('#'+opened.getAttribute('aria-controls')).hidden=true;opened.ariaExpanded='false';if(focus)opened.focus();opened=null}
@@ -187,12 +190,23 @@ function wall(){
  const selected=['C807601-36','8418-P','671-A227','JSPJ4080'].map(s=>items.find(x=>(x.sku||x.name)===s))
  if(find(state.id)?.sheet&&!selected.includes(find(state.id)))selected.push(find(state.id))
  if(!selected.includes(find(state.id)))state.id=selected[0].id
+ for(const p of items)if(p.sheet&&p.width&&p.length&&p.price&&p.src&&!selected.includes(p))selected.push(p)
+ const rail=$('.samples'),arrows=all('.sample-rail>button')
+ const edges=()=>{
+  arrows[0].disabled=rail.scrollLeft<1
+  arrows[1].disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-1
+ }
+ arrows.forEach((b,i)=>b.onclick=()=>rail.scrollBy({left:(i?1:-1)*rail.clientWidth*.85}))
+ rail.addEventListener('scroll',edges,{passive:true})
+ new ResizeObserver(edges).observe(rail)
  const canvas=$('.studio29 canvas'),ctx=canvas.getContext('2d'),texture=$('.studio29 img'),buffer=document.createElement('canvas')
  buffer.width=canvas.width;buffer.height=canvas.height
  const room=new Image();room.src='catalog/rooms/interior-bedroom.webp'
  const buttons=selected.map(x=>{
-  const b=document.createElement('button');b.title=x.name;b.innerHTML='<img src="'+x.src+'" alt="'+x.name+'">'
-  b.onclick=()=>{state.id=x.id;update()};$('.samples').append(b);return b
+  const b=document.createElement('button');b.title=x.name;b.innerHTML='<img loading="lazy" src="'+x.src+'" alt="'+x.name+'">'
+  b.firstChild.onload=()=>{if(state.id===x.id)render()}
+  b.onclick=()=>{state.id=x.id;update()}
+  rail.append(b);return b
  })
  let mode=0,frame
  const modes=all('.modes button')
@@ -203,23 +217,26 @@ function wall(){
   modes.forEach((b,i)=>b.ariaPressed=String(i===mode))
   canvas.hidden=mode===1;texture.hidden=mode!==1
   $('.studio29 span').textContent=['Визуализация','Фактура','Схема стыка'][mode]
-  if(texture.getAttribute('src')!==p.src)texture.src=p.src
-  if(!texture.naturalWidth||!room.naturalWidth||mode===1)return
   cancelAnimationFrame(frame)
+  if(mode===1){texture.src=p.src;return}
+  // The renderer caches pixel data by image identity. Each button owns one immutable source.
+  const sample=buttons[selected.indexOf(p)].firstChild
+  sample.loading="eager"
+  if(!sample.naturalWidth||!room.naturalWidth)return
   frame=requestAnimationFrame(()=>{
    const {width:w,height:h}=canvas
    if(mode===2){
-    for(let i=0;i<2;i++)ctx.drawImage(texture,i*w/2,0,w/2,h)
+    for(let i=0;i<2;i++)ctx.drawImage(sample,i*w/2,0,w/2,h)
     const grad=ctx.createLinearGradient(w/2-4,0,w/2+4,0)
     grad.addColorStop(0,'#2c221b');grad.addColorStop(.55,state.profile==='silver'?'#fffcf4':'#58534e');grad.addColorStop(1,state.profile==='silver'?'#8a847a':'#171614')
     ctx.fillStyle=grad;const width=state.profile==='none'?1:8;ctx.fillRect((w-width)/2,0,width,h)
    }else{
     ctx.drawImage(room,0,0,w,h)
-    paint(ctx,buffer,texture,{...make(p.id,rooms[1].wall,1),profile:state.profile,width:String(state.width),height:String(state.height),horizontal:!!state.horizontal,light:state.light},w,h)
+    paint(ctx,buffer,sample,{...make(p.id,rooms[1].wall,1),profile:state.profile,width:String(state.width),height:String(state.height),horizontal:!!state.horizontal,light:state.light},w,h)
    }
   })
  }
- texture.onload=room.onload=render
+ room.onload=render
  const numbers=all('.dimensions input[type=number]'),sliders=all('.dimensions input[type=range]')
  for(const [i,key] of ['width','height'].entries()){
   numbers[i].value=sliders[i].value=state[key]

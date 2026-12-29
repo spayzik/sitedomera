@@ -6,7 +6,7 @@
 <link rel="icon" href="favicon.png"><link rel="preload" href="living-reveal.jpg" as="image">
 <link rel="preload" as="font" href="fonts/Unbounded-variable.woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="cinema.css"><link rel="stylesheet" href="store.css">
-<script defer src="materials.js"></script><script defer src="wall-engine.js"></script><script defer src="works.js"></script><script defer src="store.js"></script><script defer src="app.js"></script><script defer src="cinema.js"></script>
+<script defer src="lenis.js"></script><script defer src="materials.js"></script><script defer src="wall-engine.js"></script><script defer src="works.js"></script><script defer src="store.js"></script><script defer src="app.js"></script><script defer src="cinema.js"></script>
 </head><body class="home29" id="home">
 <main>
 <section class="reel">
@@ -20,7 +20,7 @@
 <div class="workshop">
 <div class="studio29"><canvas width="960" height="1200" aria-label="Визуализация отделки стены за кроватью"></canvas><img alt="Поверхность выбранной панели" hidden><span>Визуализация</span>
 <div class="modes"><button aria-pressed="true">В интерьере</button><button>Фактура</button><button>Стык</button></div></div>
-<div class="wallinfo"><div class="samples"></div><a id="product-link"></a><p class="spec"></p><strong class="quote"></strong>
+<div class="wallinfo"><div class="sample-rail"><button type="button" aria-label="Предыдущие фактуры">‹</button><div class="samples" role="group" aria-label="Фактуры панелей"></div><button type="button" aria-label="Следующие фактуры">›</button></div><a id="product-link"></a><p class="spec"></p><strong class="quote"></strong>
 <div class="dimensions"><label>Ширина, м<input type="number" step=".01" min=".1" max="12" value="3.6"><input type="range" min=".1" max="12" step=".01" aria-label="Ширина стены"></label><label>Высота, м<input type="number" step=".01" min=".1" max="12" value="2.7"><input type="range" min=".1" max="12" step=".01" aria-label="Высота стены"></label></div>
 <label>Профиль <select id="joint"><option value="none">Без профиля</option><option value="silver">Серебристый</option><option value="dark">Тёмный</option></select></label>
 <div aria-live="polite" id="estimate"></div><small>Предварительно за панели без запаса. Профили, клей, монтаж и доставка рассчитываются отдельно.</small>
