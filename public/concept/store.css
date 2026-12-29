@@ -420,3 +420,56 @@ body .preview-notice button{flex:none;padding:0 20px;min-height:44px;background:
  .wrap .finished img{height:95vw}
 }
 @media(prefers-reduced-motion:reduce){.mast,.visit-map iframe{transition:none}}
+
+/* Common keyboard and small-screen layout */
+.skip29{position:fixed;top:8px;left:8px;z-index:3000;padding:14px 22px;background:#fff;color:#30251e;transform:translateY(-150%)}
+.skip29:focus{transform:none}
+html body :focus-visible{outline:3px solid #985331;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+html body .cover-title{font:300 clamp(30px,3.4vw,64px)/1.16 var(--display)!important;letter-spacing:-.04em;margin:0;color:white!important;text-align:center;text-wrap:balance;overflow-wrap:anywhere;max-width:28ch}
+html body .at-copy .cover-title{order:-1}
+html body .at-cover .at-copy,html body .at-workbench>div{min-width:0}
+html body .mast :is(.bag,.more,.choose,.balance,.reach29 a){min-height:44px}
+html body .mast .reach29 a{display:inline-flex;align-items:center;justify-content:center}
+html body .visit-map{background:transparent;margin-top:0;border-top:1px solid var(--rule)}
+.map-link{display:block;padding:18px 0;font-weight:650}
+.test-result{max-width:min(400px,90vw);border:0;color:#30251e;background:#faf6ef;padding:28px;font:500 16px/1.5 Manrope,sans-serif}
+.test-result::backdrop{background:#21160db0}
+html body .test-result button{min-height:44px;padding:8px 18px;background:#39281d;color:white}
+html body .opening .over{line-height:1.55;text-wrap:balance}
+html body .opening p{max-width:42ch;text-wrap:pretty}
+html body .reel{background:#3d2e23}
+html body .reel:after{background:linear-gradient(180deg,#170e0766,transparent 30%,#150b06a6 92%)}
+html body .commerce-card-body h3{overflow-wrap:anywhere}
+html body .commerce-card-meta{min-height:2.9em}
+html body #root :where(input,textarea,select){max-width:100%}
+@media(max-width:700px){
+ html body .cover-title{font-size:clamp(23px,6.6vw,36px)!important}
+ html body .opening .over{font-size:10px;letter-spacing:.11em}
+ html body.home29 .reel{min-height:680px;height:100svh}
+ html body.home29 .opening{padding-bottom:32px}
+ html body.home29 .opening p{font-size:15px;line-height:1.52}
+ html body .mast .wordmark{font-size:clamp(12px,4vw,16px)}
+ html body .mast{gap:clamp(6px,2.4vw,14px)}
+ html body .mast .operations{gap:clamp(6px,2.4vw,14px)}
+ html body .mast .choose{padding:0 2px}
+ html body .mast .wordmark svg{width:18px}
+ html body #root :where(input:not([type=checkbox]),textarea,select){font-size:16px}
+}
+@media(max-width:360px){
+ html body .mast .operations .reach29{display:none!important}
+ html body.home29 .opening .choices{display:grid;grid-template-columns:1fr}
+ html body.home29 .opening h1{font-size:9vw}
+}
+@media(prefers-reduced-motion:reduce){
+ html:focus-within,html body *{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+html body .mast:not(.floating){background-image:linear-gradient(180deg,#1f130c73,transparent)}
+html body:not(.home29,.at-covered,.at-tool,.landing,:has(#catalog.catalog-page-hero)) .mast:not(.floating){background-image:none}
+html body .mast .operations button:focus-visible{outline-offset:1px}
+html body .review29 .voices{gap:8px;flex-wrap:wrap}
+html body .review29 .voices>span{font-size:14px}
+html body .reel:after{background:linear-gradient(90deg,#170e0785,transparent 82%),linear-gradient(0deg,#150b06ae,transparent 55%)}
+@media(max-width:700px){
+ html body .reel:after{background:linear-gradient(0deg,#160f09ee,#1c130bbf 42%,transparent 93%)}
+ html body .reel:has(+*) .opening{max-width:100%}
+}

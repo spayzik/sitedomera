@@ -50,8 +50,7 @@
   addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);reduced.addEventListener('change',()=>{v.pause();update()});update()
  }
 
- const visit=document.querySelector('.visit')
- if(visit)tour(visit)
+ // The home page links to the full guided tour on /showroom/.
  function mount(){
   if(!root||!document.documentElement.dataset.ready)return
   const rail=root.querySelector('.at-collections .at-rail'),tabs=root.querySelector('#products .catalog-route-tabs')

@@ -1,3 +1,16 @@
+// Pages has no API. Do not let a URL, stale client or form initiate a transaction.
+;(()=>{
+ const read=window.fetch.bind(window)
+ window.fetch=(input,init)=>{
+  const req=new Request(input,init)
+  const url=new URL(req.url)
+  if(req.method!=='GET'||url.origin!==location.origin||!url.pathname.startsWith(new URL('../',documentBase).pathname)||url.pathname.includes('/api/')){
+   return Promise.reject(new Error('Preview is read-only'))
+  }
+  return read(req)
+ }
+ const documentBase=document.currentScript.src
+})()
 document.documentElement.dataset.theme='light'
 document.querySelector('meta[name="theme-color"]')?.setAttribute('content','#f7f4ef')
 ;(()=>{
@@ -22,7 +35,7 @@ document.querySelector('meta[name="theme-color"]')?.setAttribute('content','#f7f
  css.rel='stylesheet'
  css.href=new URL('store.css',base)
  document.head.append(css)
- for(const file of ['skeleton29.js','materials.js','works.js','store.js']){
+ for(const file of ['preview.js','skeleton29.js','materials.js','works.js','store.js']){
    const s=document.createElement('script')
    s.async=false
    s.src=new URL(file,base)

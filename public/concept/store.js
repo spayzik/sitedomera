@@ -6,13 +6,17 @@ const query=new URLSearchParams(location.search)
 function read(key,initial){try{return JSON.parse(sessionStorage.getItem('decoray.'+key))||initial}catch{return initial}}
 function save(key,value){try{sessionStorage.setItem('decoray.'+key,JSON.stringify(value))}catch{}}
 let state=read('wall',{id:items[0].id,width:3.6,height:2.7,profile:'dark',light:100})
-const campaign=Object.fromEntries([...query].filter(([k])=>/^utm_(medium|source|content|term|campaign)$|^yclid$/.test(k)))
-if(Object.keys(campaign).length)save('campaign',campaign)
 const find=id=>items.find(x=>x.id===id)
+if(!state||typeof state!=='object'||Array.isArray(state))state={}
 if(!find(state.id))state.id=items[0].id
+if(!['dark','silver','none'].includes(state.profile))state.profile='dark'
+if(!Number.isFinite(state.light))state.light=100
+for(const key of ['width','height']){
+ if(!Number.isFinite(state[key])||state[key]<.1||state[key]>12)state[key]=key==='width'?3.6:2.7
+}
 if(find(query.get('material'))){
  state.id=query.get('material')
- for(const k of ['width','height'])if(+query.get(k)>0&&+query.get(k)<=100)state[k]=+query.get(k)
+ for(const k of ['width','height'])if(+query.get(k)>=.1&&+query.get(k)<=12)state[k]=+query.get(k)
  if(['none','silver','dark'].includes(query.get('profile')))state.profile=query.get('profile')
  if(query.has('orientation'))state.horizontal=query.get('orientation')==='horizontal'
  save('wall',state)
@@ -65,7 +69,7 @@ function showReviews(host){
  const list=document.createElement('section')
  list.className='review29'
  list.setAttribute('aria-label','Отзывы покупателей на Авито')
- list.innerHTML='<div class="voices"><span>Авито</span><div><button aria-label="Предыдущий отзыв">←</button><button aria-label="Следующий отзыв">→</button></div></div><div class="quotes" tabindex="0"></div>'
+ list.innerHTML='<div class="voices"><span>Авито · фрагменты отзывов на 18.11.2026</span><div><button aria-label="Предыдущий отзыв">←</button><button aria-label="Следующий отзыв">→</button></div></div><div class="quotes" tabindex="0"></div>'
  const track=list.lastElementChild
  for(const [date,quote] of quotes){
   const card=document.createElement('figure')
@@ -144,7 +148,7 @@ function moveProjects(section,dlg){
  return sync
 }
 function mount(){
- const root=$('#root'),base=root?.dataset.assetBase||'./',page=root?.dataset.path||'/',home=!root
+ const root=$('#root'),base=root?.dataset.assetBase||'./',page=root?.dataset.path||'/',home=!!document.querySelector('.reel')
  const local=s=>base+s
  const product=items.find(p=>'/'+p.path===page)
  const route='https://yandex.ru/maps/org/55177309503/',phone='tel:+79774760888',tg='https://t.me/decorayRF'
@@ -156,7 +160,7 @@ function mount(){
  const socials='<div class="reach29">'+contacts.map(([label,href],i)=>'<a aria-label="'+label+'" title="'+label+'" href="'+href+'">'+socialIcons[i]+'</a>').join('')+'</div>'
  const links=a=>a.map(x=>link(...x)).join('')
  const sample=slug=>local(items.find(p=>p.category===slug&&p.src).src)
- const header=document.createElement('div')
+ const header=document.createElement('header')
  header.className='mast'
  header.innerHTML=`<a href="${base}" class="wordmark"><svg width="26" height="31" viewBox="0 0 43 48" aria-hidden="true"><path d="M2 46V14L15 5v41M8 46V9l22 16v21M21 46V2l20 16v28M21 12l14 11v23"/></svg>ДЕКОРАЙ</a>
  <button class="choose" aria-expanded="false" aria-controls="shelf">Каталог</button>
@@ -170,6 +174,11 @@ function mount(){
  pin()
  window.addEventListener('scroll',pin,{passive:true})
  document.body.prepend(header)
+ const skip=document.createElement('a')
+ skip.className='skip29'
+ skip.textContent='К содержанию'
+ skip.href=home?'#wall':'#page-content'
+ header.before(skip)
  let opened
  function close(focus){if(!opened)return;$('#'+opened.getAttribute('aria-controls')).hidden=true;opened.ariaExpanded='false';if(focus)opened.focus();opened=null}
  for(const btn of all('button[aria-controls]',header))btn.onclick=()=>{
@@ -187,14 +196,14 @@ function mount(){
  }
  $('.bag',header).onclick=()=>open('bag')
  $('.balance',header).onclick=$('.compare-more',header).onclick=()=>open('compare')
- const updateCount=()=>{try{$('.bag sup',header).textContent=JSON.parse(localStorage.getItem('domera-cart-v1')||'[]').reduce((n,x)=>n+x.qty,0)||''}catch{}}
+ const updateCount=()=>{try{$('.bag sup',header).textContent=JSON.parse(localStorage.getItem(document.documentElement.hasAttribute('data-shop')?'domera-cart-v1':'dekoray-preview-cart-v1')||'[]').reduce((n,x)=>n+x.qty,0)||''}catch{}}
  updateCount();addEventListener('pageshow',updateCount)
  document.addEventListener('click',()=>setTimeout(updateCount,180))
  if(['#bag','#compare'].includes(location.hash)&&!home)open(location.hash.slice(1))
  const foot=document.createElement('footer')
  foot.className='end29'
  const logo=$('.wordmark svg',header).outerHTML
- const cookie=home?link('Настройки cookie','privacy/#cookie-settings'):'<button type="button" class="manage29" aria-haspopup="dialog">Настройки cookie</button>'
+ const cookie=!document.documentElement.hasAttribute('data-shop')?link('Данные браузера','privacy/'):'<button type="button" class="manage29" aria-haspopup="dialog">Настройки cookie</button>'
  foot.innerHTML=`<div class="directory29">
   <div class="about29"><a class="seal29" href="${base}" aria-label="ДЕКОРАЙ — на главную">${logo}</a>
   <p>Архитектурные стеновые панели из бамбукового композита. Премиальные фактуры для современных интерьеров.</p>
@@ -209,7 +218,7 @@ function mount(){
  <div class="legal29"><p>© ${new Date().getFullYear()} ДЕКОРАЙ. Все права защищены.</p>
  <p>ООО «ДОМЭРА» · ИНН 0800039423 · КПП 080001001 · ОГРН 1260800003265</p>
  <nav aria-label="Правовая информация">${link('Политика конфиденциальности','privacy/')}${cookie}${link('Условия приобретения','usloviya-priobreteniya/')}</nav></div>`
- if(!home){
+ if(root&&document.documentElement.hasAttribute('data-shop')){
   const settings=()=>$('.cookie-settings-link',root)?.click()
   $('.manage29',foot).onclick=settings
   if(location.hash==='#cookie-settings')settings()
@@ -294,14 +303,14 @@ function mount(){
    const id=url.searchParams.get('material')||product?.id||state.id
    if(find(id)?.sheet)for(const [k,v] of new URL(tool(url.pathname,id),location.href).searchParams)if(!url.searchParams.has(k))url.searchParams.set(k,v)
   }
-  if(url.pathname!==location.pathname)for(const [k,v] of Object.entries(read('campaign',{})))if(!url.searchParams.has(k))url.searchParams.set(k,v)
   if(a.href!==url.href)a.href=url
  },true)
- if(home||page==='/otzyvy/'){
+ if(!document.documentElement.hasAttribute('data-shop')&&(home||page==='/otzyvy/')){
   const host=home?$('#reviews'):$('.reviews-head')
   if(host)showReviews(host)
  }
- if(home)icons(document.body);else [header,foot,...all('.at-cover,.at-workbench,.at-look,.wrap')].forEach(icons)
+ if(home)icons($('.reel').parentElement)
+ ;[header,foot,...all('.at-cover,.at-workbench,.at-look,.wrap')].forEach(icons)
 }
 function wall(){
  const {rooms,paint,layout,make}=wallEngine
@@ -443,7 +452,7 @@ function inside(root,product,base){
    a.href='https://t.me/decorayRF?text='+encodeURIComponent('Хочу посмотреть образец '+(p.sku||p.name));a.className='action';$('.at-copy')?.append(a)
   }
  }
- if(['opt','dizayneram'].includes(path)){
+ if(document.documentElement.hasAttribute('data-shop')&&['opt','dizayneram'].includes(path)){
   const opt=path==='opt'
   const form=document.createElement('section');form.className='wrap brief'
   form.innerHTML='<h2>'+(opt?'Комплектация объекта':'Спецификация проекта')+'</h2><label>Город<input maxlength="60"></label><label>Тип объекта<input maxlength="80"></label><label>'+(opt?'Объём, м²':'Фактуры и артикулы')+'<input maxlength="100"></label><button class="action">Скопировать запрос</button><a href="https://t.me/decorayRF">Перейти в Telegram</a><p role="status">Вставьте запрос в чат с менеджером. Контакты можно указать в переписке.</p>'
@@ -463,28 +472,8 @@ function inside(root,product,base){
  }
  new MutationObserver(update).observe(root,{childList:true,subtree:true});update()
 }
-function previewNotice(){
- const key='dekoray-preview-notice-v1'
- try{
-  const consent=localStorage.getItem('domera-analytics-consent-v1')
-  if(consent==='rejected')return
-  const views=Number(sessionStorage.getItem('preview-views'))||0
-  sessionStorage.setItem('preview-views',String(views+1))
-  if(localStorage.getItem(key)==='seen')return
- }catch{}
- const notice=document.createElement('aside')
- notice.className='preview-notice'
- notice.setAttribute('aria-label','Cookie и статистика')
- notice.innerHTML='<span>Сайт сохраняет подборку и настройки в браузере. На Preview просмотры считаются только в этой вкладке, без Яндекс.Метрики.</span><button type="button">ОК</button>'
- $('button',notice).onclick=()=>{
-  try{localStorage.setItem(key,'seen')}catch{}
-  notice.remove()
- }
- document.body.append(notice)
-}
 function start(){
- previewNotice()
- if(!document.querySelector('#root')||document.querySelector('.at-next'))mount()
+ if(document.querySelector('.reel')||!document.querySelector('#root')||document.querySelector('.at-next'))mount()
  else window.addEventListener('store-layout',mount,{once:true})
 }
 // Inner pages load this script from the head, sometimes before the body arrives.

@@ -63,6 +63,8 @@
   ready=true
   document.querySelectorAll(selectors).forEach(addLinks)
  }))}
- if(document.readyState==="complete")attach()
+ if(document.getElementById('root')&&!document.documentElement.dataset.ready)
+  window.addEventListener('store-ready',attach,{once:true})
+ else if(document.readyState==="complete")attach()
  else window.addEventListener("load",attach,{once:true})
 })()
