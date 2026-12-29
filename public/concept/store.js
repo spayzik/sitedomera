@@ -215,6 +215,7 @@ function mount(){
   if(location.hash==='#cookie-settings')settings()
  }
  document.body.append(foot)
+ document.getElementById('legal-fallback')?.remove()
  if(home||page==='/proekty/'){
  const section=home?$('#projects'):document.createElement('section')
  if(!home){section.className='wrap';$('#page-content').prepend(section)}
