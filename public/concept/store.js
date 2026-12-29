@@ -63,7 +63,6 @@ function mount(){
  const root=$('#root'),base=root?.dataset.assetBase||'./',page=root?.dataset.path||'/',home=!root
  const local=s=>base+s
  const product=items.find(p=>'/'+p.path===page)
- const target=product||find(state.id)
  const route='https://yandex.ru/maps/org/55177309503/',phone='tel:+79774760888',tg='https://t.me/decorayRF'
  const link=(name,url)=>'<a href="'+(/^(https|tel:)/.test(url)?url:local(url))+'">'+name+'</a>'
  const main=[['Проекты','proekty/'],['Примерка','primerka/'],['Шоурум','showroom/'],['Партнёрам','partners/']]
@@ -134,7 +133,7 @@ function mount(){
  observeFilm(v,$('.pause'))
  const minimum=x=>Math.min(...x.map(p=>Math.round(p.price*1e6/(p.width*p.length))))
  $('#minimum').textContent='От '+rub(minimum(items.filter(p=>p.sheet&&p.category!=='gibkiy-kamen')))+'/м²'
- $('.swatch-grid').innerHTML=categories.slice(0,7).map(([s,n,pic],i)=>{
+ $('.swatch-grid').innerHTML=categories.slice(0,7).map(([s,n],i)=>{
   const group=items.filter(x=>x.category===s),sheets=group.filter(x=>x.sheet)
   const price=sheets.length?rub(minimum(sheets))+'/м²':rub(Math.min(...group.map(x=>x.price)))+'/шт.'
   const image=['rooms/studio-oak.webp','rooms/studio-stone.webp','rooms/interior-fabric.webp','rooms/reference-jspj4080.webp','hero/collection-flexible_stone-mobile.webp','hero/collection-slats-mobile.webp','hero/collection-profiles-mobile.webp'][i]
@@ -304,6 +303,11 @@ function inside(root,product,base){
  }
  new MutationObserver(update).observe(root,{childList:true,subtree:true});update()
 }
-if(!document.querySelector('#root')||document.querySelector('.at-next'))mount()
-else window.addEventListener('store-layout',mount,{once:true})
+function start(){
+ if(!document.querySelector('#root')||document.querySelector('.at-next'))mount()
+ else window.addEventListener('store-layout',mount,{once:true})
+}
+// Inner pages load this script from the head, sometimes before the body arrives.
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true})
+else start()
 })()
