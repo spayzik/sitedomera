@@ -174,6 +174,35 @@ function mount(){
  dlg.onkeydown=e=>{if(e.key==='ArrowRight')show(idx+1);if(e.key==='ArrowLeft')show(idx-1)}
  }
  if(home){
+ const photos=all('.visit-photos a')
+ if(photos.length){
+  const viewer=document.createElement('dialog')
+  viewer.className='big-work visit-viewer'
+  viewer.setAttribute('aria-label','Фото шоурума')
+  viewer.innerHTML='<button aria-label="Закрыть">×</button><img alt=""><div><button aria-label="Предыдущее фото">←</button><span aria-live="polite"></span><button aria-label="Следующее фото">→</button></div>'
+  document.body.append(viewer)
+  let current=0
+  function displayPhoto(i){
+   current=(i+photos.length)%photos.length
+   const image=$('img',viewer)
+   image.src=photos[current].href
+   image.alt=$('img',photos[current]).alt
+   $('span',viewer).textContent=image.alt
+   if(!viewer.open)viewer.showModal()
+  }
+  photos.forEach((a,i)=>a.onclick=e=>{
+   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+   e.preventDefault()
+   displayPhoto(i)
+  })
+  $('button',viewer).onclick=()=>viewer.close()
+  $('div button',viewer).onclick=()=>displayPhoto(current-1)
+  $('div button:last-child',viewer).onclick=()=>displayPhoto(current+1)
+  viewer.onkeydown=e=>{
+   if(e.key==='ArrowRight')displayPhoto(current+1)
+   if(e.key==='ArrowLeft')displayPhoto(current-1)
+  }
+ }
  const v=$('.reel video');if(!motion.matches)v.autoplay=true
  v.onended=()=>{if(!motion.matches){v.currentTime=4;v.play().catch(()=>{})}}
  observeFilm(v,$('.pause'))
@@ -367,7 +396,27 @@ function inside(root,product,base){
  }
  new MutationObserver(update).observe(root,{childList:true,subtree:true});update()
 }
+function previewNotice(){
+ const key='dekoray-preview-notice-v1'
+ try{
+  const consent=localStorage.getItem('domera-analytics-consent-v1')
+  if(consent==='rejected')return
+  const views=Number(sessionStorage.getItem('preview-views'))||0
+  sessionStorage.setItem('preview-views',String(views+1))
+  if(localStorage.getItem(key)==='seen')return
+ }catch{}
+ const notice=document.createElement('aside')
+ notice.className='preview-notice'
+ notice.setAttribute('aria-label','Cookie и статистика')
+ notice.innerHTML='<span>Сайт сохраняет подборку и настройки в браузере. На Preview просмотры считаются только в этой вкладке, без Яндекс.Метрики.</span><button type="button">ОК</button>'
+ $('button',notice).onclick=()=>{
+  try{localStorage.setItem(key,'seen')}catch{}
+  notice.remove()
+ }
+ document.body.append(notice)
+}
 function start(){
+ previewNotice()
  if(!document.querySelector('#root')||document.querySelector('.at-next'))mount()
  else window.addEventListener('store-layout',mount,{once:true})
 }
